@@ -143,7 +143,7 @@ export const projects: Project[] = [
     link: "https://github.com/Azeyzzz/Zaeya-Portfolio",
     description:
       "The first personal portfolio I created using HTML, CSS and Javascript code that I learned in a Web development class. I was able to build off a previous project that I had completed in that class where I made a professional portfolio for a client.",
-    website: "https://zaeyadebenedetti.com/",
+    website: "https://legacy.zaeyadebenedetti.com/",
   },
   {
     id: 2,

@@ -676,7 +676,7 @@ function App() {
       <div className="w-full h-15 bg-[#0B0B0F]"></div>
       <section id="socials-page" className="bg-[#0B0B0F]">
         <div id="social-link" className="social-class text-white">
-          <h2 className="text-black text-6xl font-spaceG text-wrap min-w-62 max-w-62 break-all relative z-10 bg-[#FF007A] mb-5 mr-5 pl-2">
+          <h2 className="relative z-10 mb-5 w-fit max-w-full bg-[#FF007A] pl-2 text-4xl text-black font-spaceG sm:text-5xl lg:mr-5 lg:min-w-62 lg:max-w-62 lg:text-6xl">
             <DecryptedText
               text={"SOCIALS"}
               animateOn="view"
@@ -685,13 +685,15 @@ function App() {
               maxIterations={20}
             />
           </h2>
-          <div className="grid grid-cols-3 pt-5 pb-10 pl-5 pr-5 gap-5 font-spaceG">
+          <div className="grid grid-cols-1 gap-4 px-4 pt-5 pb-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {socials.map((social) => (
               <div
-                className="p-2 border-[#FF007A] border-2 rounded-2xl "
+                className="min-w-0 rounded-2xl border-2 border-[#FF007A] p-3 lg:p-2"
                 key={social.name}
               >
-                <h2 className="text-3xl">{social.name}</h2>
+                <h2 className="break-words text-xl sm:text-2xl lg:text-3xl">
+                  {social.name}
+                </h2>
                 <img src={social.logo}></img>
                 <div className="text-center pt-5">
                   <SpecularButton
