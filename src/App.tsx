@@ -25,7 +25,7 @@ function App() {
   const [activeContract, setContract] = useState("none");
   return (
     <>
-      <nav className="navbar sticky top-0 bg-[#FF007A] text-center text-black min-w-50 z-50">
+      <nav className="navbar sticky top-0 z-50 flex flex-wrap justify-center bg-[#FF007A] text-center text-black min-w-50 px-1 py-1 md:block md:px-0 md:py-0">
         {links.map((link) => (
           <a
             key={link.href}
@@ -37,11 +37,8 @@ function App() {
           </a>
         ))}
       </nav>
-      <section
-        className="grid grid-cols-6 grid-rows-9 min-h-screen bg-[#0B0B0F]"
-        id="cover-link"
-      >
-        <div className="background col-span-5 row-span-9 h-screen w-full absolute z-0">
+      <section className="relative grid min-h-screen grid-cols-1 grid-rows-[auto_auto] content-end overflow-hidden bg-[#0B0B0F] pb-20 lg:grid-cols-6 lg:grid-rows-9 lg:content-center lg:pb-0">
+        <div className="background pointer-events-none absolute inset-0 z-0 h-full w-full lg:inset-y-0 lg:left-0 lg:right-auto lg:w-5/6">
           <PixelBlast
             variant="triangle"
             pixelSize={4}
@@ -62,7 +59,7 @@ function App() {
             transparent
           />
         </div>
-        <div className="cover-page max-w-3xl text-left col-start-6 col-span-1 row-span-8 bg-[#FF007A] z-10">
+        <div className="cover-page relative z-10 row-start-1 col-span-1 h-fit self-start justify-self-start bg-[#FF007A] text-left lg:col-start-6 lg:row-span-8 lg:h-auto lg:self-stretch lg:justify-self-stretch lg:text-center">
           <AnimatedContent
             distance={100}
             direction="horizontal"
@@ -75,12 +72,13 @@ function App() {
             threshold={0.1}
             delay={0}
           >
-            <h1 className="text-black text-8xl font-spaceG [writing-mode:vertical-rl] pl-5 text-center">
-              WELCOME TO <br /> MY PAGE!
+            <h1 className="whitespace-nowrap pl-2 text-2xl text-black font-spaceG sm:text-4xl lg:whitespace-normal lg:pl-5 lg:text-8xl lg:[writing-mode:vertical-rl]">
+              WELCOME TO
+              <br className="hidden lg:inline" /> MY PAGE!
             </h1>
           </AnimatedContent>
         </div>
-        <div className="max-w-3x1 text-left col-span-4 row-start-8 row-span-1 bg-[#FF007A]  z-10">
+        <div className="z-10 row-start-2 col-span-1 w-fit max-w-full bg-[#FF007A] text-left lg:col-span-4 lg:row-start-8 lg:w-auto">
           <AnimatedContent
             distance={100}
             direction="horizontal"
@@ -93,7 +91,7 @@ function App() {
             threshold={0.1}
             delay={0}
           >
-            <h1 className="text-black text-7xl font-spaceG pl-2">
+            <h1 className="pl-2 text-4xl text-black font-spaceG sm:text-6xl lg:text-7xl">
               <DecryptedText
                 text={meta.name}
                 animateOn="view"
