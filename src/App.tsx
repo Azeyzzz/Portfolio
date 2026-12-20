@@ -126,8 +126,8 @@ function App() {
             transparent
           />
         </div>
-        <main className="grid grid-cols-10 grid-rows-6">
-          <h2 className="text-black text-6xl font-spaceG text-wrap min-w-77 max-w-77 max-h-15 break-all relative z-10 bg-[#FF007A] col-span-1 pl-2">
+        <main className="grid min-w-0 grid-cols-1 gap-5 px-4 lg:grid-cols-10 lg:grid-rows-6 lg:gap-0 lg:px-0">
+          <h2 className="relative z-10 col-span-full w-fit max-w-full bg-[#FF007A] pl-2 text-4xl text-black font-spaceG sm:text-5xl lg:col-span-1 lg:min-w-77 lg:max-w-77 lg:max-h-15 lg:text-6xl lg:break-all">
             <DecryptedText
               text={"ABOUT ME"}
               animateOn="view"
@@ -136,7 +136,7 @@ function App() {
               maxIterations={20}
             />
           </h2>
-          <div className="relative z-10 col-span-6 col-start-1 row-span-4 row-start-2">
+          <div className="relative z-10 min-w-0 w-full lg:col-span-6 lg:col-start-1 lg:row-span-4 lg:row-start-2">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -149,7 +149,7 @@ function App() {
               threshold={0.1}
               delay={0.5}
             >
-              <div className="min-w-full text-black bg-[#00F0FF] h-85 ml-10 rounded-2xl border-2 border-[#FF007A] mt-5 overflow-scroll">
+              <div className="min-w-0 w-full text-black bg-[#00F0FF] h-85 ml-0 rounded-2xl border-2 border-[#FF007A] mt-0 overflow-hidden lg:ml-10 lg:mt-5">
                 <Carousel
                   items={my_info.map(
                     (about): CarouselItem => ({
@@ -167,7 +167,7 @@ function App() {
               </div>
             </AnimatedContent>
           </div>
-          <div className="image relative col-span-3 col-start-8 row-span-4 row-start-2 z-10 mt-5">
+          <div className="image relative z-10 min-w-0 w-full lg:col-span-3 lg:col-start-8 lg:row-span-4 lg:row-start-2">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -182,9 +182,9 @@ function App() {
             >
               <div>
                 <img
-                  className="h-110 w-80 rounded-2xl border-2 border-[#FF007A]"
+                  className="mx-auto aspect-[8/11] h-auto w-full max-w-80 rounded-2xl border-2 border-[#FF007A] object-cover lg:mx-0 lg:h-110 lg:w-80"
                   src={headshot}
-                ></img>
+                />
               </div>
             </AnimatedContent>
           </div>
@@ -192,7 +192,7 @@ function App() {
       </section>
       <div className="bg-[#0B0B0F] w-full h-10"></div>
       <section
-        className="contract-cards h-screen w-full bg-[#0B0B0F]"
+        className="contract-cards min-h-screen w-full bg-[#0B0B0F]"
         id="contract-nav"
       >
         <div className="absolute z-0 opacity-70">
@@ -237,8 +237,8 @@ function App() {
             maxIterations={20}
           />
         </h1>
-        <main className="grid grid-cols-4 grid-rows-2 bg-black gap-5 pr-5">
-          <div className="">
+        <main className="grid min-w-0 grid-cols-2 gap-3 bg-black px-3 sm:gap-5 sm:px-4 lg:grid-cols-4 lg:grid-rows-2 lg:pr-5 lg:pl-0">
+          <div className="min-w-0">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -268,7 +268,7 @@ function App() {
                     id="exp-link"
                     className="exp-class w-full h-full overflow-scroll relative z-10 pointer-events-auto bg-[#0B0B0F]"
                   >
-                    <h2 className="bg-[#FF007A] text-4xl text-center pt-5 pb-5 text-black">
+                    <h2 className="bg-[#FF007A] px-1 py-2 text-center text-lg leading-tight text-black sm:text-xl lg:px-0 lg:py-5 lg:text-4xl">
                       MY EDUCATION
                     </h2>
                     <div className="text-center pt-20">
@@ -334,7 +334,7 @@ function App() {
                     id="exp-link"
                     className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto "
                   >
-                    <h2 className="bg-[#FF007A] text-4xl text-center pt-5 pb-5 text-black">
+                    <h2 className="bg-[#FF007A] px-1 py-2 text-center text-lg leading-tight text-black sm:text-xl lg:px-0 lg:py-5 lg:text-4xl">
                       PROFESSIONAL EXPERIENCE
                     </h2>
                     <div className="text-center pt-15">
@@ -370,7 +370,7 @@ function App() {
               />
             </AnimatedContent>
           </div>
-          <div className="row-start-2">
+          <div className="lg:row-start-2">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -400,7 +400,7 @@ function App() {
                     id="exp-link"
                     className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto"
                   >
-                    <h2 className="bg-[#FF007A] text-4xl text-center pt-5 pb-5 text-black">
+                    <h2 className="bg-[#FF007A] px-1 py-2 text-center text-lg leading-tight text-black sm:text-xl lg:px-0 lg:py-5 lg:text-4xl">
                       MY PROJECTS
                     </h2>
                     <div className="text-center pt-20">
@@ -436,7 +436,7 @@ function App() {
               />
             </AnimatedContent>
           </div>
-          <div className="row-start-2">
+          <div className="lg:row-start-2">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -466,7 +466,7 @@ function App() {
                     id="exp-link"
                     className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto "
                   >
-                    <h2 className="bg-[#FF007A] text-4xl text-center pt-5 pb-5 text-black">
+                    <h2 className="bg-[#FF007A] px-1 py-2 text-center text-lg leading-tight text-black sm:text-xl lg:px-0 lg:py-5 lg:text-4xl">
                       MY AWARDS
                     </h2>
                     <div className="text-center pt-20">
@@ -502,10 +502,10 @@ function App() {
               />
             </AnimatedContent>
           </div>
-          <div className="col-start-3 col-span-2 row-span-2 relative z-10 w-full max-h-screen bg-black rounded-2xl border-2 border-[#FF007A] font-spaceG text-black overflow-scroll">
+          <div className="relative z-10 col-span-full min-w-0 w-full min-h-[20rem] max-h-none overflow-visible rounded-2xl border-2 border-[#FF007A] bg-black font-spaceG text-black lg:col-start-3 lg:row-start-1 lg:col-span-2 lg:row-span-2 lg:max-h-screen lg:overflow-scroll">
             {activeContract === "none" && (
-              <div className="flex justify-center">
-                <h2 className="text-white pt-70 text-5xl font-spaceG font-bold">
+              <div className="flex min-h-[20rem] items-center justify-center lg:h-full">
+                <h2 className="text-center text-3xl text-white font-spaceG font-bold sm:text-4xl lg:text-5xl">
                   Connection Terminated
                 </h2>
               </div>
@@ -523,13 +523,11 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex flex-col h-full max-h-10 gap-5 rounded-2xl">
-                  <h2 className="bg-[#FF007A] rounded-tl-xl rounded-tr-xl text-4xl text-center flex-1 text-black">
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
+                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl">
                     Projects
                   </h2>
-                  <div
-                    className={`rounded-2xl border-[#FF007A] border-2 h-full flex-1 min-w-full font-spaceG`}
-                  >
+                  <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
                     <Carousel
                       items={projects.map(
                         (project): CarouselItem => ({
@@ -566,13 +564,9 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex flex-col h-full max-h-10 gap-5 rounded-2xl">
-                  <h2 className="bg-[#FF007A] rounded-tl-xl rounded-tr-xl text-4xl text-center flex-1">
-                    Awards
-                  </h2>
-                  <div
-                    className={`rounded-2xl border-[#FF007A] border-2 h-full flex-1 min-w-full font-spaceG`}
-                  >
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
+                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl"></h2>
+                  <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
                     <Carousel
                       items={awards.map(
                         (award): CarouselItem => ({
@@ -607,13 +601,11 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex flex-col h-full gap-5 rounded-2xl font-spaceG">
-                  <h2 className="bg-[#FF007A] rounded-tl-xl rounded-tr-xl text-4xl text-center flex-1">
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
+                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl">
                     Education
                   </h2>
-                  <div
-                    className={`rounded-2xl border-[#FF007A] border-2 h-full flex-1 min-w-full font-spaceG`}
-                  >
+                  <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
                     <Carousel
                       items={education.map(
                         (edu): CarouselItem => ({
@@ -650,13 +642,11 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex flex-col h-full max-h-10 gap-5 rounded-2xl">
-                  <h2 className="bg-[#FF007A] rounded-tl-xl rounded-tr-xl text-4xl text-center flex-1 font-spaceG">
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
+                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl">
                     Experience
                   </h2>
-                  <div
-                    className={`rounded-2xl border-[#FF007A] border-2 h-full flex-1 min-w-full font-spaceG`}
-                  >
+                  <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
                     <Carousel
                       items={jobs.map(
                         (job): CarouselItem => ({

@@ -81,8 +81,8 @@ function CarouselItem({
       }}
       transition={transition}
     >
-      <div className="p-5 font-spaceG">
-        <div className="mb-1 font-black font-spaceG text-4xl text-black">
+      <div className="p-3 font-spaceG sm:p-4 lg:p-5">
+        <div className="mb-1 font-black font-spaceG text-2xl sm:text-3xl lg:text-4xl text-black">
           {item.title}
         </div>
         {item.icon && (
@@ -90,13 +90,19 @@ function CarouselItem({
         )}
         {item.photo && <img className="" src={item.photo}></img>}
         {item.awarder && (
-          <h3 className="text-2xl text-black italic">{item.awarder}</h3>
+          <h3 className="text-lg sm:text-xl lg:text-2xl text-black italic">
+            {item.awarder}
+          </h3>
         )}
         {item.company && (
-          <h3 className="text-2xl text-black">{item.company}</h3>
+          <h3 className="text-lg sm:text-xl lg:text-2xl text-black">
+            {item.company}
+          </h3>
         )}
         {item.degree && (
-          <h3 className="text-2xl text-black">Degree: {item.degree}</h3>
+          <h3 className="text-lg sm:text-xl lg:text-2xl text-black">
+            Degree: {item.degree}
+          </h3>
         )}
         {item.start && item.end && (
           <h4 className="text-x1 text-black">
@@ -119,9 +125,11 @@ function CarouselItem({
           </a>
         )}
         {item.bullet && (
-          <ul className="list-disc pl-5">
+          <ul className="list-disc space-y-1 pl-10 sm:pl-12">
             {item.bullet.map((bullet) => (
-              <li className="text-2xl">{bullet}</li>
+              <li className="break-words text-base sm:text-lg lg:text-2xl">
+                {bullet}
+              </li>
             ))}
           </ul>
         )}
@@ -148,7 +156,25 @@ export default function Carousel({
   round = false,
 }: CarouselProps): JSX.Element {
   const containerPadding = 16;
-  const itemWidth = baseWidth - containerPadding * 2;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(baseWidth);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new ResizeObserver(() => {
+      setContainerWidth(
+        Math.min(baseWidth, container.getBoundingClientRect().width),
+      );
+    });
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [baseWidth]);
+
+  const effectiveWidth = Math.min(baseWidth, containerWidth);
+  const itemWidth = Math.max(0, effectiveWidth - containerPadding * 2);
   const trackItemOffset = itemWidth + GAP;
   const itemsForRender = useMemo(() => {
     if (!loop) return items;
@@ -161,8 +187,6 @@ export default function Carousel({
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isJumping, setIsJumping] = useState<boolean>(false);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
-
-  const containerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (pauseOnHover && containerRef.current) {
       const container = containerRef.current;
@@ -286,8 +310,9 @@ export default function Carousel({
           : "rounded-[24px] border border-[#222]"
       }`}
       style={{
-        width: `${baseWidth}px`,
-        ...(round && { height: `${baseWidth}px` }),
+        width: "100%",
+        maxWidth: `${baseWidth}px`,
+        ...(round && { height: `${effectiveWidth}px` }),
       }}
     >
       <motion.div
