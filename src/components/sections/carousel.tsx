@@ -81,66 +81,110 @@ function CarouselItem({
       }}
       transition={transition}
     >
-      <div className="p-3 font-spaceG sm:p-4 lg:p-5">
-        <div className="mb-1 font-black font-spaceG text-2xl sm:text-3xl lg:text-4xl text-black">
-          {item.title}
+      <div className="grid h-full grid-rows-[auto_1fr] gap-3 p-3 font-spaceG sm:p-4 lg:p-5">
+        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-black/20 pb-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest">
+              Contract briefing
+            </p>
+            <h2 className="break-words text-2xl font-black sm:text-3xl">
+              {item.title}
+            </h2>
+          </div>
+
+          {(item.company || item.awarder) && (
+            <span className="border border-black/30 px-2 py-1 text-sm">
+              {item.company ?? item.awarder}
+            </span>
+          )}
+        </header>
+
+        <div className="grid min-h-0 gap-4 md:grid-cols-[minmax(0,1fr)_12rem]">
+          <section className="min-w-0">
+            {item.photo && (
+              <img
+                className="mb-3 max-h-44 w-full rounded object-cover"
+                src={item.photo}
+                alt=""
+              />
+            )}
+
+            {item.description && (
+              <p className="text-sm leading-relaxed sm:text-base">
+                {item.description}
+              </p>
+            )}
+
+            {item.bullet && (
+              <ul className="mt-3 list-disc space-y-1 pl-8 text-sm sm:text-base">
+                {item.bullet.map((bullet, bulletIndex) => (
+                  <li key={bulletIndex} className="break-words">
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <aside className="flex flex-col gap-3 border-t border-black/20 pt-3 text-sm md:border-l md:border-t-0 md:pt-0 md:pl-4">
+            {(item.date || item.date_update) && (
+              <div>
+                <p className="font-bold uppercase tracking-wide">Timeline</p>
+                {item.date && <p>{item.date}</p>}
+                {item.date_update && <p>Updated: {item.date_update}</p>}
+              </div>
+            )}
+
+            {(item.start || item.end) && (
+              <div>
+                <p className="font-bold uppercase tracking-wide">
+                  Service period
+                </p>
+                <p>
+                  {item.start} {item.end && `- ${item.end}`}
+                </p>
+              </div>
+            )}
+
+            {item.degree && (
+              <p>
+                <strong>Qualification:</strong> {item.degree}
+              </p>
+            )}
+            {item.gpa && (
+              <p>
+                <strong>GPA:</strong> {item.gpa}
+              </p>
+            )}
+
+            {item.skills && (
+              <div>
+                <p className="mb-1 font-bold uppercase tracking-wide">
+                  Capabilities
+                </p>
+                <ul className="flex flex-wrap gap-1">
+                  {item.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="border border-black/30 px-2 py-1"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {item.link && (
+              <a
+                className="mt-auto font-bold underline underline-offset-4"
+                href={item.link}
+              >
+                View details
+              </a>
+            )}
+          </aside>
         </div>
-        {item.icon && (
-          <img className="flex h-[50px] w-[50px]" src={item.icon}></img>
-        )}
-        {item.photo && <img className="" src={item.photo}></img>}
-        {item.awarder && (
-          <h3 className="text-lg sm:text-xl lg:text-2xl text-black italic">
-            {item.awarder}
-          </h3>
-        )}
-        {item.company && (
-          <h3 className="text-lg sm:text-xl lg:text-2xl text-black">
-            {item.company}
-          </h3>
-        )}
-        {item.degree && (
-          <h3 className="text-lg sm:text-xl lg:text-2xl text-black">
-            Degree: {item.degree}
-          </h3>
-        )}
-        {item.start && item.end && (
-          <h4 className="text-x1 text-black">
-            {item.start} - {item.end}
-          </h4>
-        )}
-        {item.date && <h4 className="text-x1 text-black">{item.date}</h4>}
-        {item.date_update && (
-          <h4 className="text-x1 text-black">Updated: {item.date_update}</h4>
-        )}
-        {item.gpa && <h3 className="text-sm text-black">GPA: {item.gpa}</h3>}
-        {item.description && (
-          <p className="text-base text-black pt-1 pb-1">
-            Description: {item.description}
-          </p>
-        )}
-        {item.link && (
-          <a className="text-xl text-black" href={item.link}>
-            here
-          </a>
-        )}
-        {item.bullet && (
-          <ul className="list-disc space-y-1 pl-10 sm:pl-12">
-            {item.bullet.map((bullet) => (
-              <li className="break-words text-base sm:text-lg lg:text-2xl">
-                {bullet}
-              </li>
-            ))}
-          </ul>
-        )}
-        {item.skills && (
-          <ul className="list-disc">
-            <h4>Skills </h4>
-            {item.skills.map((skill) => (
-              <li>{skill}</li>
-            ))}
-          </ul>
-        )}
       </div>
     </motion.div>
   );
@@ -315,6 +359,28 @@ export default function Carousel({
         ...(round && { height: `${effectiveWidth}px` }),
       }}
     >
+      {items.length > 1 && (
+        <div className="mb-4 flex w-full flex-nowrap gap-2">
+          {items.map((item, index) => (
+            <button
+              key={`${item.id ?? index}-picker`}
+              type="button"
+              aria-pressed={activeIndex === index}
+              onClick={() => setPosition(loop ? index + 1 : index)}
+              className={`min-h-14 min-w-0 flex-1 basis-0 overflow-hidden border-2 px-1 py-2 text-left sm:px-2 ${
+                activeIndex === index ? "border-[#FF007A]" : "border-[#222]"
+              }`}
+            >
+              <span className="block truncate text-[10px] uppercase sm:text-xs">
+                {item.company ?? item.awarder ?? `Entry ${index + 1}`}
+              </span>
+              <span className="block truncate text-xs font-bold sm:text-sm">
+                {item.title}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
       <motion.div
         className="flex"
         drag={isAnimating ? false : "x"}
