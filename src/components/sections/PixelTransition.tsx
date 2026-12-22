@@ -92,7 +92,7 @@ const PixelTransition: React.FC<PixelTransitionProps> = ({
 
     delayedCallRef.current = gsap.delayedCall(animationStepDuration, () => {
       activeEl.style.display = activate ? "block" : "none";
-      activeEl.style.pointerEvents = activate ? "none" : "";
+      activeEl.style.pointerEvents = activate ? "auto" : "";
     });
 
     gsap.to(pixels, {
@@ -126,7 +126,7 @@ const PixelTransition: React.FC<PixelTransitionProps> = ({
         rounded-[15px]
         border-2
         border-[#FF007A]
-        w-[screen]
+        w-full
         max-w-full
         relative
         overflow-hidden
@@ -140,13 +140,16 @@ const PixelTransition: React.FC<PixelTransitionProps> = ({
     >
       <div style={{ paddingTop: aspectRatio }} />
 
-      <div className="absolute inset-0 w-full h-full" aria-hidden={isActive}>
+      <div
+        className="absolute inset-0 z-0 h-full w-full"
+        aria-hidden={isActive}
+      >
         {firstContent}
       </div>
 
       <div
         ref={activeRef}
-        className="absolute inset-0 w-full h-full z-[2]"
+        className="absolute inset-0 z-10 h-full w-full"
         style={{ display: "none" }}
         aria-hidden={!isActive}
       >
@@ -155,7 +158,7 @@ const PixelTransition: React.FC<PixelTransitionProps> = ({
 
       <div
         ref={pixelGridRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-[3]"
+        className="pointer-events-none absolute inset-0 z-20 h-full w-full"
       />
     </div>
   );

@@ -17,6 +17,7 @@ export type Project = {
   date_created: string;
   date_updated: string;
   photo: string;
+  skills?: Array<string>;
   link: string;
   description: string;
   website?: string;
@@ -66,7 +67,7 @@ export const my_info: About_Me[] = [
   {
     title: "About Me",
     bullet: [
-      "I'm Zaeya DeBenedetti, Pro (she/her)",
+      "I'm Zaeya DeBenedetti, Pronouns: she/her",
       "Age: 21",
       "Location: Charlotte, NC",
     ],
@@ -136,6 +137,18 @@ export const socials: Social[] = [
 export const projects: Project[] = [
   {
     id: 1,
+    title: "Foward Secrecy: Group Messaging Service (ITIS 6200 Final Project)",
+    date_created: "Nov 2026",
+    date_updated: "December 2026",
+    photo: "?",
+    link: "https://github.com/crmart216/6200FINAL",
+    website: "https://github.com/crmart216/6200FINAL",
+    skills: ["Python ", "Crytography ", " "],
+    description:
+      "Group project for my ITIS 6200 class I took in the fall 2026. We had to find a way where we could create a group end to end encrypted chat that enforced Forward Secrecy. Our approach implemented the use of key ratcheting, ratchet trees and group epochs in order to ensure past messages couldn't be read.",
+  },
+  {
+    id: 2,
     title: "Old Portfolio",
     date_created: "Nov 2025",
     date_updated: "June 2026",
@@ -146,7 +159,7 @@ export const projects: Project[] = [
     website: "https://legacy.zaeyadebenedetti.com/",
   },
   {
-    id: 2,
+    id: 3,
     title: "To_DayDashboard",
     date_created: "June 2026",
     date_updated: "June 2026",
@@ -157,7 +170,7 @@ export const projects: Project[] = [
     website: "https://today.zaeyadebenedetti.com/",
   },
   {
-    id: 3,
+    id: 4,
     title: "Course Project: Portfolio for Melanie",
     date_created: "Jan 2025",
     date_updated: "Nov 2025",
@@ -168,6 +181,34 @@ export const projects: Project[] = [
     website:
       "https://webpages.charlotte.edu/ddebene1/Melanie-Portfolio/home.html",
   },
+  {
+    id: 5,
+    title: "ITIS 5250 Final Project: Optguard Breach Investigation",
+    date_created: "Oct 2026",
+    date_updated: "December 2026",
+    photo: "./forensicReport.png",
+    link: "https://github.com/Azeyzzz",
+    description:
+      "Final Project for my Computer Forensics class where I created my own forensic lab that simulated a cyber attack on an airgapped network. The attack was conuducted through a USB and data was exfiltrated with Remote Desktop. I then used Autopsy and other tools to view the forensic evidence left behind to write a report.",
+  },
+  {
+    id: 6,
+    title: "Quantum Computing a New Age: IT Lab Research Paper",
+    date_created: "June 2026",
+    date_updated: "August 2026",
+    photo: "./quantum-paper.png",
+    skills: [
+      "Quantum Computing ",
+      "Research",
+      "Critical Thinking",
+      "Cybersecurity",
+      "Cryptography",
+    ],
+    link: "https://doi.org/10.1184/R1/33420283",
+    website: "https://doi.org/10.1184/R1/33420283",
+    description:
+      "Final Project for my Computer Forensics class where I created my own forensic lab that simulated a cyber attack on an airgapped network. The attack was conuducted through a USB and data was exfiltrated with Remote Desktop. I then used Autopsy and other tools to view the forensic evidence left behind to write a report.",
+  },
 ];
 export const education: Education[] = [
   {
@@ -175,10 +216,10 @@ export const education: Education[] = [
     school: "University of North Carolina at Charlote",
     location: "Charlotte",
     degree: "Computer Science B.S.",
-    gpa: 3.87,
+    gpa: 3.83,
     start_date: "Aug 2023",
     end_date: "May 2027",
-    info: "Relevant Courses: Prin Infra and Sec, Software Engineering, Interdisplinary Critical Thinking, Database and Design, Data Structures",
+    info: "Relevant Courses: Operating Systems, Prin Infra and Sec, Software Engineering, Interdisplinary Critical Thinking, Database and Design, Data Structures",
     theme: "bg-[#00F0FF]",
   },
   {
@@ -186,10 +227,10 @@ export const education: Education[] = [
     school: "University of North Carolina at Charlote",
     location: "Charlotte",
     degree: "MS Cybersecurity",
-    gpa: 0,
+    gpa: 3.66,
     start_date: "Aug 2026",
     end_date: "May 2028",
-    info: "Current Courses: Computer Forensics, Competitive Cyber Defense, Prin Info Security & Privacy",
+    info: "Relevant Courses: Intro to Security Analytics, Secure Program Penetration Testing, Computer Forensics, Competitive Cyber Defense, Prin Info Security & Privacy",
     theme: "bg-[#00F0FF]",
   },
 ];
@@ -236,13 +277,13 @@ export const jobs: JobEx[] = [
   },
   {
     id: 3,
-    title: "Vice President",
+    title: "President",
     company: "UNCC Taekwondo",
     location: "Charlotte, NC",
     start: "August 2025",
     end: "Current",
     description:
-      "As the Vice President for the UNCC Taekwondo I will be leading and working with the E-board to plan out new events for our members. I will work with the Sport Club leadership to utilize our allocated budget and plan out potential tournaments. I currently am a high yellow belt and have competed in national and state level sparring events",
+      "As the President for the UNCC Taekwondo I will be leading and working with the E-board to plan out new events for our members. I will work with the Sport Club leadership to utilize our allocated budget and plan out potential tournaments. I currently am a green belt and have competed in national and state level sparring events",
     skills: ["Leadership ", "Dedication ", "Discipline ", "Teamwork "],
     logo: "photo url here",
     theme: "bg-[#00F0FF]",
@@ -255,8 +296,8 @@ export const jobs: JobEx[] = [
     start: "August 2025",
     end: "Current",
     description:
-      "I will be on the E-board for CJA this upcoming semester where I will work with others to plan out fundraising opportunities.",
-    skills: ["Criminal Justice"],
+      "I work with other exectutive members to plan out fundraising opportunities to bring in money for the club for future events. I also collect money from members whether it be for club dues or fees for certain events which gets allocated back to the club for later use.",
+    skills: ["Criminal Justice ", "Budget Management ", "Communication "],
     logo: "photo url here",
     theme: "bg-[#00F0FF]",
   },

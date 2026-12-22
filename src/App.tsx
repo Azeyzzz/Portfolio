@@ -20,6 +20,28 @@ import {
 } from "./data/portfolio.ts";
 import { links } from "./data/navbar.ts";
 
+const monthOrder = [
+  "jan",
+  "feb",
+  "mar",
+  "apr",
+  "may",
+  "jun",
+  "jul",
+  "aug",
+  "sep",
+  "oct",
+  "nov",
+  "dec",
+];
+
+const getProjectUpdateValue = (date: string) => {
+  const [month, year] = date.split(" ");
+  return (
+    Number(year) * 12 + monthOrder.indexOf(month.slice(0, 3).toLowerCase())
+  );
+};
+
 function App() {
   const navStyle = "text-font-nav font-spaceG hover:bg-[#00F0FF] px-4";
   const [activeContract, setContract] = useState("none");
@@ -149,7 +171,7 @@ function App() {
               threshold={0.1}
               delay={0.5}
             >
-              <div className="min-w-0 w-full text-black bg-[#00F0FF] h-85 ml-0 rounded-2xl border-2 border-[#FF007A] mt-0 overflow-hidden lg:ml-10 lg:mt-5">
+              <div className="min-w-0 w-full text-black bg-black h-85 ml-0 rounded-2xl border-2 border-[#FF007A] mt-0 overflow-hidden lg:ml-10 lg:mt-5">
                 <Carousel
                   items={my_info.map(
                     (about): CarouselItem => ({
@@ -253,48 +275,52 @@ function App() {
             >
               <PixelTransition
                 firstContent={
-                  <img
-                    src={filler}
-                    alt="default pixel transition content, a cat!"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                }
-                secondContent={
-                  <div
-                    id="exp-link"
-                    className="exp-class w-full h-full overflow-scroll relative z-10 pointer-events-auto bg-[#0B0B0F]"
-                  >
-                    <h2 className="bg-[#FF007A] px-1 py-2 text-center text-lg leading-tight text-black sm:text-xl lg:px-0 lg:py-5 lg:text-4xl">
-                      MY EDUCATION
-                    </h2>
-                    <div className="text-center pt-20">
-                      <SpecularButton
-                        size="lg"
-                        radius={18}
-                        tint="#ffffff"
-                        tintOpacity={0}
-                        blur={0}
-                        textColor="#f5f5f5"
-                        lineColor="#FF007A"
-                        baseColor="#525252"
-                        intensity={1}
-                        shineSize={10}
-                        shineFade={40}
-                        thickness={1}
-                        speed={0.35}
-                        followMouse
-                        proximity={250}
-                        autoAnimate={false}
-                        onClick={() => setContract("education")}
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 01</span>
+                      <span
+                        className={
+                          activeContract === "education"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
                       >
-                        View Education
-                      </SpecularButton>
+                        {activeContract === "education"
+                          ? "Active"
+                          : "Not Active"}
+                      </span>
+                    </div>
+                    <div className="relative z-10 border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <p className="text-xs font-bold uppercase tracking-widest">
+                        //EXPERIENCE TYPE//
+                      </p>
+                      <h2 className="text-xl font-black uppercase sm:text-2xl">
+                        Education
+                      </h2>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                        Select contract to view
+                      </p>
+                    </div>
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>File status: sealed</span>
+                      <span>Open →</span>
                     </div>
                   </div>
+                }
+                secondContent={
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setContract("education");
+                    }}
+                    className="flex h-full w-full items-center justify-between border-2 border-[#FF007A] bg-[#00F0FF] px-4 py-3 text-left font-spaceG font-black uppercase tracking-wider text-black transition-colors hover:bg-[#FF007A] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
+                  >
+                    <span>Open Education Contract</span>
+                    <span aria-hidden="true" className="text-2xl">
+                      →
+                    </span>
+                  </button>
                 }
                 gridSize={20}
                 pixelColor="#FF007A"
@@ -319,48 +345,50 @@ function App() {
             >
               <PixelTransition
                 firstContent={
-                  <img
-                    src={filler}
-                    alt="default pixel transition content, a cat!"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                }
-                secondContent={
-                  <div
-                    id="exp-link"
-                    className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto "
-                  >
-                    <h2 className="bg-[#FF007A] px-1 py-2 text-center text-lg leading-tight text-black sm:text-xl lg:px-0 lg:py-5 lg:text-4xl">
-                      PROFESSIONAL EXPERIENCE
-                    </h2>
-                    <div className="text-center pt-15">
-                      <SpecularButton
-                        size="lg"
-                        radius={18}
-                        tint="#ffffff"
-                        tintOpacity={0}
-                        blur={0}
-                        textColor="#f5f5f5"
-                        lineColor="#FF007A"
-                        baseColor="#525252"
-                        intensity={1}
-                        shineSize={10}
-                        shineFade={40}
-                        thickness={1}
-                        speed={0.35}
-                        followMouse
-                        proximity={250}
-                        autoAnimate={false}
-                        onClick={() => setContract("jobex")}
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 02</span>
+                      <span
+                        className={
+                          activeContract === "jobex"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
                       >
-                        Professional Experience
-                      </SpecularButton>
+                        {activeContract === "jobex" ? "Active" : "Not Active"}
+                      </span>
+                    </div>
+                    <div className="relative z-10 border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <p className="text-xs font-bold uppercase tracking-widest">
+                        //EXPERIENCE TYPE//
+                      </p>
+                      <h2 className="text-xl font-black uppercase sm:text-2xl">
+                        Professional
+                      </h2>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                        Select contract to view
+                      </p>
+                    </div>
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>File status: sealed</span>
+                      <span>Open →</span>
                     </div>
                   </div>
+                }
+                secondContent={
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setContract("jobex");
+                    }}
+                    className="flex h-full w-full items-center justify-between border-2 border-[#FF007A] bg-[#00F0FF] px-4 py-3 text-left font-spaceG font-black uppercase tracking-wider text-black transition-colors hover:bg-[#FF007A] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
+                  >
+                    <span>Open Professional Contract</span>
+                    <span aria-hidden="true" className="text-2xl">
+                      →
+                    </span>
+                  </button>
                 }
                 gridSize={20}
                 pixelColor="#FF007A"
@@ -385,48 +413,52 @@ function App() {
             >
               <PixelTransition
                 firstContent={
-                  <img
-                    src={filler}
-                    alt="default pixel transition content, a cat!"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                }
-                secondContent={
-                  <div
-                    id="exp-link"
-                    className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto"
-                  >
-                    <h2 className="bg-[#FF007A] px-1 py-2 text-center text-lg leading-tight text-black sm:text-xl lg:px-0 lg:py-5 lg:text-4xl">
-                      MY PROJECTS
-                    </h2>
-                    <div className="text-center pt-20">
-                      <SpecularButton
-                        size="lg"
-                        radius={18}
-                        tint="#ffffff"
-                        tintOpacity={0}
-                        blur={0}
-                        textColor="#f5f5f5"
-                        lineColor="#FF007A"
-                        baseColor="#525252"
-                        intensity={1}
-                        shineSize={10}
-                        shineFade={40}
-                        thickness={1}
-                        speed={0.35}
-                        followMouse
-                        proximity={250}
-                        autoAnimate={false}
-                        onClick={() => setContract("projects")}
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 03</span>
+                      <span
+                        className={
+                          activeContract === "projects"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
                       >
+                        {activeContract === "projects"
+                          ? "Active"
+                          : "Not Active"}
+                      </span>
+                    </div>
+                    <div className="relative z-10 border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <p className="text-xs font-bold uppercase tracking-widest">
+                        //EXPERIENCE TYPE//
+                      </p>
+                      <h2 className="text-xl font-black uppercase sm:text-2xl">
                         Projects
-                      </SpecularButton>
+                      </h2>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                        Select contract to view
+                      </p>
+                    </div>
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>File status: sealed</span>
+                      <span>Open →</span>
                     </div>
                   </div>
+                }
+                secondContent={
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setContract("projects");
+                    }}
+                    className="flex h-full w-full items-center justify-between border-2 border-[#FF007A] bg-[#00F0FF] px-4 py-3 text-left font-spaceG font-black uppercase tracking-wider text-black transition-colors hover:bg-[#FF007A] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
+                  >
+                    <span>Open Projects Contract</span>
+                    <span aria-hidden="true" className="text-2xl">
+                      →
+                    </span>
+                  </button>
                 }
                 gridSize={20}
                 pixelColor="#FF007A"
@@ -451,48 +483,50 @@ function App() {
             >
               <PixelTransition
                 firstContent={
-                  <img
-                    src={filler}
-                    alt="default pixel transition content"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                }
-                secondContent={
-                  <div
-                    id="exp-link"
-                    className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto "
-                  >
-                    <h2 className="bg-[#FF007A] px-1 py-2 text-center text-lg leading-tight text-black sm:text-xl lg:px-0 lg:py-5 lg:text-4xl">
-                      MY AWARDS
-                    </h2>
-                    <div className="text-center pt-20">
-                      <SpecularButton
-                        size="lg"
-                        radius={18}
-                        tint="#ffffff"
-                        tintOpacity={0}
-                        blur={0}
-                        textColor="#f5f5f5"
-                        lineColor="#FF007A"
-                        baseColor="#525252"
-                        intensity={1}
-                        shineSize={10}
-                        shineFade={40}
-                        thickness={1}
-                        speed={0.35}
-                        followMouse
-                        proximity={250}
-                        autoAnimate={false}
-                        onClick={() => setContract("awards")}
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 04</span>
+                      <span
+                        className={
+                          activeContract === "awards"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
                       >
+                        {activeContract === "awards" ? "Active" : "Not Active"}
+                      </span>
+                    </div>
+                    <div className="relative z-10 border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <p className="text-xs font-bold uppercase tracking-widest">
+                        //EXPERIENCE TYPE//
+                      </p>
+                      <h2 className="text-xl font-black uppercase sm:text-2xl">
                         Awards
-                      </SpecularButton>
+                      </h2>
+                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                        Select contract to view
+                      </p>
+                    </div>
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>File status: sealed</span>
+                      <span>Open →</span>
                     </div>
                   </div>
+                }
+                secondContent={
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setContract("awards");
+                    }}
+                    className="flex h-full w-full items-center justify-between border-2 border-[#FF007A] bg-[#00F0FF] px-4 py-3 text-left font-spaceG font-black uppercase tracking-wider text-black transition-colors hover:bg-[#FF007A] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
+                  >
+                    <span>Open Awards Contract</span>
+                    <span aria-hidden="true" className="text-2xl">
+                      →
+                    </span>
+                  </button>
                 }
                 gridSize={20}
                 pixelColor="#FF007A"
@@ -529,17 +563,24 @@ function App() {
                   </h2>
                   <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
                     <Carousel
-                      items={projects.map(
-                        (project): CarouselItem => ({
-                          id: project.id,
-                          title: project.title,
-                          photo: project.photo,
-                          date: project.date_created,
-                          date_update: project.date_updated,
-                          description: project.description,
-                          link: project.website,
-                        }),
-                      )}
+                      items={[...projects]
+                        .sort(
+                          (a, b) =>
+                            getProjectUpdateValue(b.date_updated) -
+                            getProjectUpdateValue(a.date_updated),
+                        )
+                        .map(
+                          (project): CarouselItem => ({
+                            id: project.id,
+                            title: project.title,
+                            photo: project.photo,
+                            date: project.date_created,
+                            date_update: project.date_updated,
+                            description: project.description,
+                            skills: project.skills,
+                            link: project.website,
+                          }),
+                        )}
                       baseWidth={612}
                       autoplay
                       autoplayDelay={3000}
