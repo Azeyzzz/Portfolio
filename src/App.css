@@ -1,1 +1,23 @@
 @import "tailwindcss";
+.contract-pixel-bg {
+  background-image: repeating-conic-gradient(
+    rgba(0, 100, 140, 0.3) 0% 25%,
+    transparent 0% 50%
+  );
+  background-size: 48px 48px;
+  animation: contract-pixel-slide 5s linear infinite;
+}
+@keyframes contract-pixel-slide {
+  from {
+    background-position: 48px 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contract-pixel-bg {
+    animation: none;
+  }
+}

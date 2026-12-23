@@ -1,11 +1,9 @@
 import { useState } from "react";
 import headshot from "./assets/photo_cmu.jpg";
-import filler from "./assets/contract-filler.png";
 import DecryptedText from "./components/ui/DecryptedText";
 import PixelTransition from "./components/sections/PixelTransition.tsx";
 import AnimatedContent from "./components/ui/AnimatedContent.tsx";
 import PixelBlast from "./components/layout/PixelBlast.tsx";
-import SpecularButton from "./components/ui/SpecButton.tsx";
 import Carousel from "./components/sections/carousel.tsx";
 import type { CarouselItem } from "./components/sections/carousel.tsx";
 import "./App.css";
@@ -204,7 +202,7 @@ function App() {
             >
               <div>
                 <img
-                  className="mx-auto aspect-[8/11] h-auto w-full max-w-80 rounded-2xl border-2 border-[#FF007A] object-cover lg:mx-0 lg:h-110 lg:w-80"
+                  className="mx-auto aspect-8/11 h-auto w-full max-w-80 rounded-2xl border-2 border-[#FF007A] object-cover lg:mx-0 lg:h-110 lg:w-80"
                   src={headshot}
                 />
               </div>
@@ -290,16 +288,22 @@ function App() {
                           : "Not Active"}
                       </span>
                     </div>
-                    <div className="relative z-10 border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
-                      <p className="text-xs font-bold uppercase tracking-widest">
-                        //EXPERIENCE TYPE//
-                      </p>
-                      <h2 className="text-xl font-black uppercase sm:text-2xl">
-                        Education
-                      </h2>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
-                        Select contract to view
-                      </p>
+                    <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <div
+                        aria-hidden="true"
+                        className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                      />
+                      <div className="relative z-10">
+                        <p className="text-xs font-bold uppercase tracking-widest">
+                          //EXPERIENCE TYPE//
+                        </p>
+                        <h2 className="text-xl font-black uppercase sm:text-2xl">
+                          Education
+                        </h2>
+                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                          Select contract to view
+                        </p>
+                      </div>
                     </div>
                     <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
                       <span>File status: sealed</span>
@@ -308,19 +312,46 @@ function App() {
                   </div>
                 }
                 secondContent={
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setContract("education");
-                    }}
-                    className="flex h-full w-full items-center justify-between border-2 border-[#FF007A] bg-[#00F0FF] px-4 py-3 text-left font-spaceG font-black uppercase tracking-wider text-black transition-colors hover:bg-[#FF007A] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
-                  >
-                    <span>Open Education Contract</span>
-                    <span aria-hidden="true" className="text-2xl">
-                      →
-                    </span>
-                  </button>
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 01</span>
+                      <span
+                        className={
+                          activeContract === "education"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
+                      >
+                        {activeContract === "education"
+                          ? "Active"
+                          : "Not Active"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setContract("education");
+                      }}
+                      className="relative isolate flex h-25 w-full shrink-0 items-center justify-between overflow-hidden border-y-2 border-[#FF007A] bg-[#FF007A] px-3 text-left text-sm font-black uppercase tracking-wider text-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white sm:text-base"
+                    >
+                      <span className="relative z-10">
+                        Open Education Contract
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 text-2xl"
+                      >
+                        →
+                      </span>
+                    </button>
+
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>Access granted</span>
+                      <span>Select →</span>
+                    </div>
+                  </div>
                 }
                 gridSize={20}
                 pixelColor="#FF007A"
@@ -358,16 +389,22 @@ function App() {
                         {activeContract === "jobex" ? "Active" : "Not Active"}
                       </span>
                     </div>
-                    <div className="relative z-10 border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
-                      <p className="text-xs font-bold uppercase tracking-widest">
-                        //EXPERIENCE TYPE//
-                      </p>
-                      <h2 className="text-xl font-black uppercase sm:text-2xl">
-                        Professional
-                      </h2>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
-                        Select contract to view
-                      </p>
+                    <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <div
+                        aria-hidden="true"
+                        className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                      />
+                      <div className="relative z-10">
+                        <p className="text-xs font-bold uppercase tracking-widest">
+                          //EXPERIENCE TYPE//
+                        </p>
+                        <h2 className="text-xl font-black uppercase sm:text-2xl">
+                          Professional
+                        </h2>
+                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                          Select contract to view
+                        </p>
+                      </div>
                     </div>
                     <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
                       <span>File status: sealed</span>
@@ -376,19 +413,44 @@ function App() {
                   </div>
                 }
                 secondContent={
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setContract("jobex");
-                    }}
-                    className="flex h-full w-full items-center justify-between border-2 border-[#FF007A] bg-[#00F0FF] px-4 py-3 text-left font-spaceG font-black uppercase tracking-wider text-black transition-colors hover:bg-[#FF007A] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
-                  >
-                    <span>Open Professional Contract</span>
-                    <span aria-hidden="true" className="text-2xl">
-                      →
-                    </span>
-                  </button>
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 02</span>
+                      <span
+                        className={
+                          activeContract === "jobex"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
+                      >
+                        {activeContract === "jobex" ? "Active" : "Not Active"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setContract("jobex");
+                      }}
+                      className="relative isolate flex h-25 w-full shrink-0 items-center justify-between overflow-hidden border-y-2 border-[#FF007A] bg-[#FF007A] px-3 text-left text-sm font-black uppercase tracking-wider text-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white sm:text-base"
+                    >
+                      <span className="relative z-10">
+                        Open Professional Contract
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 text-2xl"
+                      >
+                        →
+                      </span>
+                    </button>
+
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>Access granted</span>
+                      <span>Select →</span>
+                    </div>
+                  </div>
                 }
                 gridSize={20}
                 pixelColor="#FF007A"
@@ -428,16 +490,22 @@ function App() {
                           : "Not Active"}
                       </span>
                     </div>
-                    <div className="relative z-10 border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
-                      <p className="text-xs font-bold uppercase tracking-widest">
-                        //EXPERIENCE TYPE//
-                      </p>
-                      <h2 className="text-xl font-black uppercase sm:text-2xl">
-                        Projects
-                      </h2>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
-                        Select contract to view
-                      </p>
+                    <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <div
+                        aria-hidden="true"
+                        className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                      />
+                      <div className="relative z-10">
+                        <p className="text-xs font-bold uppercase tracking-widest">
+                          //EXPERIENCE TYPE//
+                        </p>
+                        <h2 className="text-xl font-black uppercase sm:text-2xl">
+                          Projects
+                        </h2>
+                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                          Select contract to view
+                        </p>
+                      </div>
                     </div>
                     <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
                       <span>File status: sealed</span>
@@ -446,19 +514,46 @@ function App() {
                   </div>
                 }
                 secondContent={
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setContract("projects");
-                    }}
-                    className="flex h-full w-full items-center justify-between border-2 border-[#FF007A] bg-[#00F0FF] px-4 py-3 text-left font-spaceG font-black uppercase tracking-wider text-black transition-colors hover:bg-[#FF007A] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
-                  >
-                    <span>Open Projects Contract</span>
-                    <span aria-hidden="true" className="text-2xl">
-                      →
-                    </span>
-                  </button>
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 03</span>
+                      <span
+                        className={
+                          activeContract === "projects"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
+                      >
+                        {activeContract === "projects"
+                          ? "Active"
+                          : "Not Active"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setContract("projects");
+                      }}
+                      className="relative isolate flex h-25 w-full shrink-0 items-center justify-between overflow-hidden border-y-2 border-[#FF007A] bg-[#FF007A] px-3 text-left text-sm font-black uppercase tracking-wider text-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white sm:text-base"
+                    >
+                      <span className="relative z-10">
+                        Open Projects Contract
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 text-2xl"
+                      >
+                        →
+                      </span>
+                    </button>
+
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>Access granted</span>
+                      <span>Select →</span>
+                    </div>
+                  </div>
                 }
                 gridSize={20}
                 pixelColor="#FF007A"
@@ -496,16 +591,22 @@ function App() {
                         {activeContract === "awards" ? "Active" : "Not Active"}
                       </span>
                     </div>
-                    <div className="relative z-10 border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
-                      <p className="text-xs font-bold uppercase tracking-widest">
-                        //EXPERIENCE TYPE//
-                      </p>
-                      <h2 className="text-xl font-black uppercase sm:text-2xl">
-                        Awards
-                      </h2>
-                      <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
-                        Select contract to view
-                      </p>
+                    <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <div
+                        aria-hidden="true"
+                        className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                      />
+                      <div className="relative z-10">
+                        <p className="text-xs font-bold uppercase tracking-widest">
+                          //EXPERIENCE TYPE//
+                        </p>
+                        <h2 className="text-xl font-black uppercase sm:text-2xl">
+                          Awards
+                        </h2>
+                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                          Select contract to view
+                        </p>
+                      </div>
                     </div>
                     <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
                       <span>File status: sealed</span>
@@ -514,19 +615,44 @@ function App() {
                   </div>
                 }
                 secondContent={
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      setContract("awards");
-                    }}
-                    className="flex h-full w-full items-center justify-between border-2 border-[#FF007A] bg-[#00F0FF] px-4 py-3 text-left font-spaceG font-black uppercase tracking-wider text-black transition-colors hover:bg-[#FF007A] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
-                  >
-                    <span>Open Awards Contract</span>
-                    <span aria-hidden="true" className="text-2xl">
-                      →
-                    </span>
-                  </button>
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 01</span>
+                      <span
+                        className={
+                          activeContract === "awards"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
+                      >
+                        {activeContract === "awards" ? "Active" : "Not Active"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setContract("awards");
+                      }}
+                      className="relative isolate flex h-25 w-full shrink-0 items-center justify-between overflow-hidden border-y-2 border-[#FF007A] bg-[#FF007A] px-3 text-left text-sm font-black uppercase tracking-wider text-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white sm:text-base"
+                    >
+                      <span className="relative z-10">
+                        Open Awards Contract
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 text-2xl"
+                      >
+                        →
+                      </span>
+                    </button>
+
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>Access granted</span>
+                      <span>Select →</span>
+                    </div>
+                  </div>
                 }
                 gridSize={20}
                 pixelColor="#FF007A"
@@ -536,9 +662,9 @@ function App() {
               />
             </AnimatedContent>
           </div>
-          <div className="relative z-10 col-span-full min-w-0 w-full min-h-[20rem] max-h-none overflow-visible rounded-2xl border-2 border-[#FF007A] bg-black font-spaceG text-black lg:col-start-3 lg:row-start-1 lg:col-span-2 lg:row-span-2 lg:max-h-screen lg:overflow-scroll">
+          <div className="relative z-10 col-span-full min-w-0 w-full min-h-80 max-h-none overflow-visible rounded-2xl border-2 border-[#FF007A] bg-black font-spaceG text-black lg:col-start-3 lg:row-start-1 lg:col-span-2 lg:row-span-2 lg:max-h-screen lg:overflow-scroll">
             {activeContract === "none" && (
-              <div className="flex min-h-[20rem] items-center justify-center lg:h-full">
+              <div className="flex min-h-80 items-center justify-center lg:h-full">
                 <h2 className="text-center text-3xl text-white font-spaceG font-bold sm:text-4xl lg:text-5xl">
                   Connection Terminated
                 </h2>
@@ -606,7 +732,9 @@ function App() {
                 delay={0}
               >
                 <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
-                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl"></h2>
+                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl">
+                    Awards
+                  </h2>
                   <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
                     <Carousel
                       items={awards.map(
@@ -726,38 +854,42 @@ function App() {
               maxIterations={20}
             />
           </h2>
-          <div className="grid grid-cols-1 gap-4 px-4 pt-5 pb-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {socials.map((social) => (
+          <div className="grid grid-cols-3 gap-2 px-2 pt-5 pb-10 sm:gap-3 sm:px-4 lg:gap-5">
+            {socials.map((social, index) => (
               <div
-                className="min-w-0 rounded-2xl border-2 border-[#FF007A] p-3 lg:p-2"
                 key={social.name}
+                className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#FF007A] bg-black text-white"
               >
-                <h2 className="break-words text-xl sm:text-2xl lg:text-3xl">
-                  {social.name}
-                </h2>
-                <img src={social.logo}></img>
-                <div className="text-center pt-5">
-                  <SpecularButton
-                    size="lg"
-                    radius={18}
-                    tint="#ffffff"
-                    tintOpacity={0}
-                    blur={0}
-                    textColor="#f5f5f5"
-                    lineColor="#FF007A"
-                    baseColor="#525252"
-                    intensity={1}
-                    shineSize={10}
-                    shineFade={40}
-                    thickness={1}
-                    speed={0.35}
-                    followMouse
-                    proximity={250}
-                    autoAnimate={false}
-                    onClick={() => setContract("awards")}
+                <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                  <span>Social // {String(index + 1).padStart(2, "0")}</span>
+                  <span className="text-[#00FF85]">Available</span>
+                </div>
+
+                <a
+                  href={
+                    social.link ??
+                    (social.email ? `mailto:${social.email}` : undefined)
+                  }
+                  target={social.link ? "_blank" : undefined}
+                  rel={social.link ? "noreferrer" : undefined}
+                  className="block border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black transition-colors hover:bg-[#00d9e8] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
+                >
+                  <h2 className="wrap-break-word text-xl font-black uppercase sm:text-2xl">
+                    {social.name}
+                  </h2>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                    {social.button ?? social.email ?? "Open channel"} →
+                  </p>
+                </a>
+
+                <div className="relative z-10 flex items-center justify-between gap-2 px-3 py-2 text-[10px] uppercase tracking-widest">
+                  <span>Connection open</span>
+                  <a
+                    href={social.link ?? `mailto:${social.email ?? ""}`}
+                    className="font-bold text-[#00F0FF] underline"
                   >
-                    <a href={social.link}>{social.button || social.email}</a>
-                  </SpecularButton>
+                    {social.button ?? social.email ?? "Open channel"} →
+                  </a>
                 </div>
               </div>
             ))}
