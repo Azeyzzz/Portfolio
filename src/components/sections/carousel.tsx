@@ -27,6 +27,11 @@ export interface CarouselItem {
   minor?: string;
   photoPosition?: string;
   response?: string;
+  pronouns?: string;
+  sideText?: {
+    header: string;
+    text: string;
+  }[];
 }
 
 export interface CarouselProps {
@@ -160,13 +165,18 @@ function CarouselItem({
             )}
 
             {item.bullet && (
-              <ul className="mt-3 list-disc space-y-1 pl-8 text-sm sm:text-base">
-                {item.bullet.map((bullet, bulletIndex) => (
-                  <li key={bulletIndex} className="wrap-break-word">
-                    {bullet}
-                  </li>
-                ))}
-              </ul>
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  DESCRIPTION
+                </p>
+                <ul className="mt-0 list-disc space-y-1 pl-4 text-sm sm:text-base">
+                  {item.bullet.map((bullet, bulletIndex) => (
+                    <li key={bulletIndex} className="wrap-break-word">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </section>
 
@@ -180,6 +190,14 @@ function CarouselItem({
                 {item.date_update && <p>Updated: {item.date_update}</p>}
               </div>
             )}
+            {item.sideText?.map((block, index) => (
+              <div key={`${block.header}-${index}`}>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  {block.header}
+                </p>
+                <p>{block.text}</p>
+              </div>
+            ))}
             {item.location && (
               <div>
                 <p className="font-bold uppercase tracking-wide text-[#00F0FF]">

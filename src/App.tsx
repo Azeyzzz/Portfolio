@@ -160,8 +160,9 @@ function App() {
               maxIterations={20}
             />
           </h2>
-          <div className="relative z-10 min-w-0 w-full lg:col-span-6 lg:col-start-1 lg:row-span-4 lg:row-start-2">
+          <div className="relative z-10 min-w-0 w-full lg:col-span-6 lg:col-start-1 lg:row-span-4 lg:row-start-2 lg:flex lg:items-center">
             <AnimatedContent
+              className="w-full"
               distance={100}
               direction="vertical"
               reverse={false}
@@ -173,12 +174,13 @@ function App() {
               threshold={0.1}
               delay={0.5}
             >
-              <div className="min-w-0 w-full text-black bg-black h-85 ml-0 rounded-2xl border-2 border-[#FF007A] mt-0 overflow-hidden lg:ml-10 lg:mt-5">
+              <div className="min-w-0 h-fit min-h-[21.25rem] w-full rounded-2xl border-2 border-[#FF007A] bg-black text-black lg:ml-10">
                 <Carousel
                   items={my_info.map(
                     (about): CarouselItem => ({
                       title: about.title,
                       bullet: about.bullet,
+                      sideText: about.data,
                     }),
                   )}
                   baseWidth={765}

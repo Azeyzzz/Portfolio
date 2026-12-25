@@ -12,6 +12,10 @@ export type Education = {
   theme: string;
   minor?: string;
 };
+export type infoBlock = {
+  header: string;
+  text: string;
+};
 export type Project = {
   id: number;
   title: string;
@@ -53,7 +57,9 @@ export type Social = {
 };
 export type About_Me = {
   title: string;
+  pronouns?: string;
   bullet?: Array<string>;
+  data?: infoBlock[];
 };
 // --------------------------------------------------------------
 //  Actual Data
@@ -68,9 +74,19 @@ export const my_info: About_Me[] = [
   {
     title: "About Me",
     bullet: [
-      "I'm Zaeya DeBenedetti, Pronouns: she/her",
-      "Age: 21",
+      "I'm Zaeya DeBenedetti (zay-ah | de-ben-ne-det-tea)",
+      "Dedicated and adaptive cybersecurity student with an interest in digital forensics and policy",
       "Location: Charlotte, NC",
+    ],
+    data: [
+      {
+        header: "Pronouns",
+        text: "She/Her",
+      },
+      {
+        header: "Age",
+        text: "22",
+      },
     ],
   },
   {
