@@ -57,7 +57,7 @@ export type Social = {
 };
 export type About_Me = {
   title: string;
-  pronouns?: string;
+  start?: string;
   bullet?: Array<string>;
   data?: infoBlock[];
 };
@@ -73,10 +73,11 @@ export const meta = {
 export const my_info: About_Me[] = [
   {
     title: "About Me",
+    start: "Who I am?",
     bullet: [
       "I'm Zaeya DeBenedetti (zay-ah | de-ben-ne-det-tea)",
-      "Dedicated and adaptive cybersecurity student with an interest in digital forensics and policy",
-      "Location: Charlotte, NC",
+      "Dedicated and adaptive cybersecurity student pursuing a masters and bachelors degree",
+      "Interested in pursuing a career that has a focus on computer forensics or cybersecurity policy management",
     ],
     data: [
       {
@@ -87,25 +88,58 @@ export const my_info: About_Me[] = [
         header: "Age",
         text: "22",
       },
+      {
+        header: "Location",
+        text: "Charlotte, NC",
+      },
     ],
   },
   {
-    title: "What do I do",
+    title: "Current Roles",
+    start: "What am I doing?",
     bullet: [
-      "Senior at University of North Carolina Charlotte",
-      "Majoring in Computer Science",
-      "Early Entry Student at UNCC for MS Cybersecurity",
-      "Cashier/Customer Service Staff at Publix",
+      "Full-Time Student at University of North Carolina Charlotte for Computer Science",
+      "Early Entry Masters Student at UNCC for Cybersecurity",
+      "Part-Time Cashier/Customer Service Staff at Publix",
+      "Previous IT LAB Summer Security Intensive Fellow at Carnegie Mellon University",
+    ],
+    data: [
+      {
+        header: "Grade",
+        text: "Senior",
+      },
+      {
+        header: "Minor",
+        text: "Criminal Justice",
+      },
+      {
+        header: "Customer Service Experience",
+        text: "3 years",
+      },
     ],
   },
   {
     title: "Hobbies & Interests",
+    start: "What do I do in my free time?",
     bullet: [
-      "Cooking",
-      "Taekwondo (-58kg Senior Yellow Belt 2026 USATKD National Champion)",
-      "Video Games",
-      "Music",
-      "Working Out",
+      "Love to cook new and exciting dishes for myself and others",
+      "Practice Taekwondo where I compete in tournaments in Olympic-Style sparring (USATKD 2026 National Champion)",
+      "Enjoy playing video games with friends and family",
+      "Listening to music from artists like Olivia Rodrigo and Beabadobee",
+    ],
+    data: [
+      {
+        header: "Current Taekwondo Belt",
+        text: "Green",
+      },
+      {
+        header: "Current Games",
+        text: "CS2, Deadlock, Zero Company",
+      },
+      {
+        header: "Favorite Cuisine",
+        text: "Korean & Mexican",
+      },
     ],
   },
 ];

@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import headshot from "./assets/photo_cmu.jpg";
+import headshot2 from "./assets/cmu-2.jpg";
+import hobby1 from "./assets/tkdfight.png";
 import DecryptedText from "./components/ui/DecryptedText";
 import PixelTransition from "./components/sections/PixelTransition.tsx";
 import AnimatedContent from "./components/ui/AnimatedContent.tsx";
@@ -17,7 +19,9 @@ import {
   my_info,
 } from "./data/portfolio.ts";
 import { links } from "./data/navbar.ts";
-
+const headshots = [headshot];
+const todoPhotos = [headshot2];
+const hobbyPhoto = [hobby1];
 const monthOrder = [
   "jan",
   "feb",
@@ -47,6 +51,32 @@ const getProjectUpdateValue = (date: string): number => {
 function App() {
   const navStyle = "text-font-nav font-spaceG hover:bg-[#00F0FF] px-4";
   const [activeContract, setContract] = useState("none");
+  const [aboutSlideIndex, setAboutSlideIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  const isHobbies = aboutSlideIndex === 2;
+  const isToDo = aboutSlideIndex === 1;
+  const activePhotoCollection = isHobbies
+    ? hobbyPhoto
+    : isToDo
+      ? todoPhotos
+      : headshots;
+
+  const handleAboutSlideChange = useCallback((index: number) => {
+    setAboutSlideIndex(index);
+  }, []);
+
+  useEffect(() => {
+    setPhotoIndex(0);
+  }, [activePhotoCollection]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPhotoIndex((current) => (current + 1) % activePhotoCollection.length);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [activePhotoCollection]);
   return (
     <>
       <nav className="navbar sticky top-0 z-50 flex flex-wrap justify-center bg-[#FF007A] text-center text-black min-w-50 px-1 py-1 md:block md:px-0 md:py-0">
@@ -181,8 +211,10 @@ function App() {
                       title: about.title,
                       bullet: about.bullet,
                       sideText: about.data,
+                      header: about.start,
                     }),
                   )}
+                  onActiveIndexChange={handleAboutSlideChange}
                   baseWidth={765}
                   autoplay
                   autoplayDelay={5000}
@@ -209,7 +241,8 @@ function App() {
               <div>
                 <img
                   className="mx-auto aspect-8/11 h-auto w-full max-w-80 rounded-2xl border-2 border-[#FF007A] object-cover lg:mx-0 lg:h-110 lg:w-80"
-                  src={headshot}
+                  src={activePhotoCollection[photoIndex]}
+                  alt="About photo"
                 />
               </div>
             </AnimatedContent>
@@ -670,10 +703,36 @@ function App() {
           </div>
           <div className="relative z-10 col-span-full h-fit min-h-80 min-w-0 w-full self-center overflow-y-auto rounded-2xl border-2 border-[#FF007A] bg-black font-spaceG text-black lg:col-start-3 lg:row-start-1 lg:col-span-2 lg:row-span-2 lg:min-h-0 lg:max-h-full">
             {activeContract === "none" && (
-              <div className="flex min-h-80 items-center justify-center lg:h-fit lg:self-center">
-                <h2 className="text-center text-3xl text-white font-spaceG font-bold sm:text-4xl lg:text-5xl">
-                  Connection Terminated
-                </h2>
+              <div className="relative flex min-h-80 w-full flex-col justify-between overflow-hidden bg-black text-white">
+                <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                  <span>Contract // ??</span>
+                  <span className="text-[#FF007A]">
+                    ERROR: INVALID CONTRACT
+                  </span>
+                </div>
+
+                <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                  <div
+                    aria-hidden="true"
+                    className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                  />
+                  <div className="relative z-10">
+                    <p className="text-xs font-bold uppercase tracking-widest">
+                      //EXPERIENCE TYPE//
+                    </p>
+                    <h2 className="text-center text-3xl font-spaceG font-bold sm:text-4xl lg:text-5xl">
+                      CONNECTION TERMINATED
+                    </h2>
+                    <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                      Select contract to view
+                    </p>
+                  </div>
+                </div>
+
+                <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                  <span>File status: sealed</span>
+                  <span>Open →</span>
+                </div>
               </div>
             )}
             {activeContract === "projects" && (

@@ -32,6 +32,7 @@ export interface CarouselItem {
     header: string;
     text: string;
   }[];
+  header?: string;
 }
 
 export interface CarouselProps {
@@ -42,6 +43,7 @@ export interface CarouselProps {
   pauseOnHover?: boolean;
   loop?: boolean;
   round?: boolean;
+  onActiveIndexChange?: (index: number) => void;
 }
 
 const DRAG_BUFFER = 0;
@@ -167,7 +169,7 @@ function CarouselItem({
             {item.bullet && (
               <div>
                 <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
-                  DESCRIPTION
+                  {item.header}
                 </p>
                 <ul className="mt-0 list-disc space-y-1 pl-4 text-sm sm:text-base">
                   {item.bullet.map((bullet, bulletIndex) => (
@@ -289,6 +291,7 @@ export default function Carousel({
   pauseOnHover = false,
   loop = false,
   round = false,
+  onActiveIndexChange,
 }: CarouselProps): JSX.Element {
   const containerPadding = 16;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -435,7 +438,9 @@ export default function Carousel({
       : loop
         ? (position - 1 + items.length) % items.length
         : Math.min(position, items.length - 1);
-
+  useEffect(() => {
+    onActiveIndexChange?.(activeIndex);
+  }, [activeIndex, onActiveIndexChange]);
   return (
     <div
       ref={containerRef}
