@@ -32,7 +32,7 @@ export type JobEx = {
   location: string;
   start: string;
   end: string; // if not current
-  description: string;
+  response: string;
   skills: Array<string>;
   theme: string;
 };
@@ -115,6 +115,13 @@ export const awards: Cert_Award[] = [
     badge: "./chancellor-list-s26.png",
     id: 3,
   },
+  {
+    name: "WiCyS 2027 Conference Scholarship Recipient",
+    awarder: "Women in Cybersecurity",
+    award_date: "Nov 2026",
+    badge: "./wicys.png",
+    id: 4,
+  },
 ];
 export const socials: Social[] = [
   {
@@ -146,7 +153,7 @@ export const projects: Project[] = [
     website: "https://github.com/crmart216/6200FINAL",
     skills: ["Python ", "Crytography ", "Communication ", "Research "],
     description:
-      "Group project for my ITIS 6200 class I took in the fall 2026. We had to find a way where we could create a group end to end encrypted chat that enforced Forward Secrecy. Our approach implemented the use of key ratcheting, ratchet trees and group epochs in order to ensure past messages couldn't be read.",
+      "Group project for ITIS 6200 where we had to find a way where we could create a group end to end encrypted chat that enforced Forward Secrecy. Our approach implemented the use of key ratcheting, ratchet trees and group epochs in order to ensure past messages couldn't be read.",
   },
   {
     id: 2,
@@ -155,6 +162,7 @@ export const projects: Project[] = [
     date_updated: "June 2026",
     photo: "./old-portfolio.png",
     link: "https://github.com/Azeyzzz/Zaeya-Portfolio",
+    skills: ["Web Development ", "Git ", "Debugging "],
     description:
       "The first personal portfolio I created using HTML, CSS and Javascript code that I learned in a Web development class. I was able to build off a previous project that I had completed in that class where I made a professional portfolio for a client.",
     website: "https://legacy.zaeyadebenedetti.com/",
@@ -214,7 +222,6 @@ export const projects: Project[] = [
       "Quantum Computing ",
       "Research ",
       "Critical Thinking ",
-      "Cybersecurity ",
       "Cryptography ",
     ],
     link: "https://doi.org/10.1184/R1/33420283",
@@ -270,7 +277,7 @@ export const jobs: JobEx[] = [
     location: "Harrisburg, NC",
     start: "Feb 2025",
     end: "Current",
-    description:
+    response:
       "As a cross trained Customer Service Staff (CSS), I help to manage the front-end of the store by mitigating conflict and delegating tasks to associates. I handle various amounts of money through money services provided through Western Union and lottery from NC Lottery. I help to provide premier customer service by listening to customer's issues and working with them to come to a resolution",
     skills: [
       "Customer Service ",
@@ -287,8 +294,8 @@ export const jobs: JobEx[] = [
     location: "Pittsburgh, PA",
     start: "Jun 2026",
     end: "Aug 2026",
-    description:
-      "I participated in a seven week long cybersecurity fellowship at Carnegie Mellon University. I completed three rigorious courses that involved topics such as Network Defense, Information Security and Security of AI. I published a research paper on Quantum Computing to CMU's research repository Kilthub. I also attended various professional events and conferences where I got to meet industry professionals and learn about their career paths and recommendations. I worked as a Project Manager for a group research project where the feasibility of continuous risk dashboard was studied in which we came up with equations that could be used when using these dashboards. ",
+    response:
+      "Completed three rigorious courses that involved topics such as Network Defense, Information Security and Security of AI while at Carnegie Mellon University. Published a research paper on Quantum Computing to CMU's research repository Kilthub. I worked as a Project Manager for a group research project where the feasibility of continuous risk dashboard.",
     skills: [
       "Wireshark ",
       "Research ",
@@ -308,7 +315,7 @@ export const jobs: JobEx[] = [
     location: "Charlotte, NC",
     start: "Aug 2025",
     end: "Current",
-    description:
+    response:
       "As the President for the UNCC Taekwondo I will be leading and working with the E-board to plan out new events for our members. I will work with the Sport Club leadership to utilize our allocated budget and plan out potential tournaments. I currently am a green belt and have competed in national and state level sparring events",
     skills: ["Leadership ", "Dedication ", "Discipline ", "Teamwork "],
     theme: "bg-[#00F0FF]",
@@ -320,7 +327,7 @@ export const jobs: JobEx[] = [
     location: "Charlotte, NC",
     start: "Aug 2025",
     end: "Current",
-    description:
+    response:
       "I work with other exectutive members to plan out fundraising opportunities to bring in money for the club for future events. I also collect money from members whether it be for club dues or fees for certain events which gets allocated back to the club for later use.",
     skills: ["Criminal Justice ", "Budget Management ", "Communication "],
     theme: "bg-[#00F0FF]",

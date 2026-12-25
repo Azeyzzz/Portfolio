@@ -26,6 +26,7 @@ export interface CarouselItem {
   location?: string;
   minor?: string;
   photoPosition?: string;
+  response?: string;
 }
 
 export interface CarouselProps {
@@ -111,10 +112,25 @@ function CarouselItem({
 
         <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-4 p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_12rem] md:grid-rows-1">
           <section className="min-h-0 min-w-0 overflow-y-auto">
+            {item.response && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  RESPONSIBILITIES
+                </p>
+                <p className="text-sm leading-relaxed sm:text-base">
+                  {item.response}
+                </p>
+              </div>
+            )}
             {item.description && (
-              <p className="text-sm leading-relaxed sm:text-base">
-                {item.description}
-              </p>
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  DESCRIPTION
+                </p>
+                <p className="text-sm leading-relaxed sm:text-base">
+                  {item.description}
+                </p>
+              </div>
             )}
             {item.icon && (
               <div className="my-3 flex h-36 w-full items-center justify-center">
@@ -405,15 +421,15 @@ export default function Carousel({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden p-4 ${
+      className={`relative flex h-full min-h-0 flex-col overflow-hidden p-4 font-spaceG ${
         round
           ? "rounded-full border border-white"
           : "rounded-3xl border border-[#222]"
       }`}
       style={{
         width: "100%",
+        ...(round ? { height: `${effectiveWidth}px` } : { height: "auto" }),
         maxWidth: `${baseWidth}px`,
-        ...(round && { height: `${effectiveWidth}px` }),
       }}
     >
       {items.length > 1 && (
@@ -439,7 +455,7 @@ export default function Carousel({
         </div>
       )}
       <motion.div
-        className="flex"
+        className="flex min-h-0 flex-1"
         drag={isAnimating ? false : "x"}
         {...dragProps}
         style={{

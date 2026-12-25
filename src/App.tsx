@@ -33,11 +33,15 @@ const monthOrder = [
   "dec",
 ];
 
-const getProjectUpdateValue = (date: string) => {
-  const [month, year] = date.split(" ");
-  return (
-    Number(year) * 12 + monthOrder.indexOf(month.slice(0, 3).toLowerCase())
-  );
+const getProjectUpdateValue = (date: string): number => {
+  const match = date.match(/^([A-Za-z]{3,})\s+(\d{4})$/);
+  if (!match) return 0;
+
+  const monthIndex = monthOrder.indexOf(match[1].slice(0, 3).toLowerCase());
+  const year = Number(match[2]);
+
+  if (monthIndex < 0) return 0;
+  return year * 12 + monthIndex;
 };
 
 function App() {
@@ -257,7 +261,7 @@ function App() {
             maxIterations={20}
           />
         </h1>
-        <main className="grid min-w-0 grid-cols-2 gap-3 bg-black px-3 sm:gap-5 sm:px-4 lg:grid-cols-4 lg:grid-rows-2 lg:pr-5 lg:pl-0">
+        <main className="grid min-w-0 grid-cols-2 gap-3 bg-black px-3 sm:gap-5 sm:px-4 lg:grid-cols-2 lg:items-center lg:gap-5 lg:pr-5 lg:pl-0">
           <div className="min-w-0">
             <AnimatedContent
               distance={100}
@@ -662,9 +666,9 @@ function App() {
               />
             </AnimatedContent>
           </div>
-          <div className="relative z-10 col-span-full min-w-0 w-full min-h-80 max-h-none overflow-visible rounded-2xl border-2 border-[#FF007A] bg-black font-spaceG text-black lg:col-start-3 lg:row-start-1 lg:col-span-2 lg:row-span-2 lg:max-h-screen lg:overflow-scroll">
+          <div className="relative z-10 col-span-full h-fit min-h-80 min-w-0 w-full self-center overflow-y-auto rounded-2xl border-2 border-[#FF007A] bg-black font-spaceG text-black lg:col-start-3 lg:row-start-1 lg:col-span-2 lg:row-span-2 lg:min-h-0 lg:max-h-full">
             {activeContract === "none" && (
-              <div className="flex min-h-80 items-center justify-center lg:h-full">
+              <div className="flex min-h-80 items-center justify-center lg:h-fit lg:self-center">
                 <h2 className="text-center text-3xl text-white font-spaceG font-bold sm:text-4xl lg:text-5xl">
                   Connection Terminated
                 </h2>
@@ -683,11 +687,8 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
-                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl">
-                    Projects
-                  </h2>
-                  <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:gap-5">
+                  <div className="min-w-0 w-full">
                     <Carousel
                       items={[...projects]
                         .sort(
@@ -732,21 +733,24 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
-                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl">
-                    Awards
-                  </h2>
-                  <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:gap-5">
+                  <div className="min-w-0 w-full">
                     <Carousel
-                      items={awards.map(
-                        (award): CarouselItem => ({
-                          id: award.id,
-                          title: award.name,
-                          awarder: award.awarder,
-                          award_date: award.award_date,
-                          icon: award.badge,
-                        }),
-                      )}
+                      items={[...awards]
+                        .sort(
+                          (a, b) =>
+                            getProjectUpdateValue(b.award_date) -
+                            getProjectUpdateValue(a.award_date),
+                        )
+                        .map(
+                          (award): CarouselItem => ({
+                            id: award.id,
+                            title: award.name,
+                            awarder: award.awarder,
+                            award_date: award.award_date,
+                            icon: award.badge,
+                          }),
+                        )}
                       baseWidth={612}
                       autoplay
                       autoplayDelay={3000}
@@ -771,11 +775,8 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
-                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl">
-                    Education
-                  </h2>
-                  <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:gap-5">
+                  <div className="min-w-0 w-full">
                     <Carousel
                       items={education.map(
                         (edu): CarouselItem => ({
@@ -815,11 +816,8 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:h-full lg:gap-5">
-                  <h2 className="rounded-tl-xl rounded-tr-xl bg-[#FF007A] px-2 py-2 text-center text-2xl text-black sm:text-3xl lg:flex-1 lg:px-0 lg:py-0 lg:text-4xl">
-                    Experience
-                  </h2>
-                  <div className="min-w-0 w-full flex-1 rounded-2xl border-2 border-[#FF007A] font-spaceG">
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:gap-5">
+                  <div className="min-w-0 w-full">
                     <Carousel
                       items={jobs.map(
                         (job): CarouselItem => ({
@@ -828,7 +826,7 @@ function App() {
                           company: job.company,
                           start: job.start,
                           end: job.end,
-                          description: job.description,
+                          response: job.response,
                           skills: job.skills,
                         }),
                       )}
