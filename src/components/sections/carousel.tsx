@@ -7,6 +7,7 @@ import type { JSX } from "react";
 export interface CarouselItem {
   title: string;
   description?: string;
+  courses?: string[];
   id?: number;
   company?: string;
   awarder?: string;
@@ -14,6 +15,7 @@ export interface CarouselItem {
   start?: string;
   end?: string;
   date?: string;
+  award_date?: string;
   date_update?: string;
   gpa?: number;
   skills?: string[];
@@ -21,6 +23,16 @@ export interface CarouselItem {
   icon?: string;
   link?: string;
   bullet?: Array<String>;
+  location?: string;
+  minor?: string;
+  photoPosition?: string;
+  response?: string;
+  pronouns?: string;
+  sideText?: {
+    header: string;
+    text: string;
+  }[];
+  header?: string;
 }
 
 export interface CarouselProps {
@@ -31,6 +43,7 @@ export interface CarouselProps {
   pauseOnHover?: boolean;
   loop?: boolean;
   round?: boolean;
+  onActiveIndexChange?: (index: number) => void;
 }
 
 const DRAG_BUFFER = 0;
@@ -71,8 +84,8 @@ function CarouselItem({
       className={`relative shrink-0 flex flex-col ${
         round
           ? "items-center justify-center text-center bg-[#120F17] border-0"
-          : "items-start justify-between bg-[#00F0FF] border border-[#222] rounded-[12px]"
-      } overflow-hidden cursor-grab active:cursor-grabbing`}
+          : "items-stretch bg-[#0B0B0F] border-2 border-[#FF007A] rounded-xl text-white"
+      } overflow-x-hidden overflow-y-auto cursor-grab active:cursor-grabbing`}
       style={{
         width: itemWidth,
         height: round ? itemWidth : "100%",
@@ -81,58 +94,190 @@ function CarouselItem({
       }}
       transition={transition}
     >
-      <div className="p-5 font-spaceG">
-        <div className="mb-1 font-black font-spaceG text-4xl text-black">
-          {item.title}
+      <div className="flex h-full min-h-0 flex-col font-spaceG">
+        <header className="border-b-2 border-[#FF007A] p-3 sm:p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="wrap-break-word text-xl font-black sm:text-2xl lg:text-3xl">
+              {item.title}
+            </h2>
+            {item.company && (
+              <span className="bg-[#00F0FF] px-2 py-1 text-xs font-bold text-black">
+                {item.company}
+              </span>
+            )}
+          </div>
+        </header>
+
+        {item.photo && (
+          <img
+            className="aspect-16/5 w-full object-cover"
+            style={{ objectPosition: item.photoPosition ?? "center" }}
+            src={item.photo}
+            alt={`${item.title} preview`}
+          />
+        )}
+
+        <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-4 p-3 sm:p-4 md:grid-cols-[minmax(0,1fr)_12rem] md:grid-rows-1">
+          <section className="min-h-0 min-w-0 overflow-y-auto">
+            {item.response && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  RESPONSIBILITIES
+                </p>
+                <p className="text-sm leading-relaxed sm:text-base">
+                  {item.response}
+                </p>
+              </div>
+            )}
+            {item.description && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  DESCRIPTION
+                </p>
+                <p className="text-sm leading-relaxed sm:text-base">
+                  {item.description}
+                </p>
+              </div>
+            )}
+            {item.icon && (
+              <div className="my-3 flex h-36 w-full items-center justify-center">
+                <img
+                  className="h-full w-full object-contain"
+                  src={item.icon}
+                  alt={`${item.title} badge`}
+                />
+              </div>
+            )}
+            {item.courses && (
+              <div>
+                <p className="mb-1 font-bold uppercase tracking-wide text-[#00F0FF]">
+                  RELEVANT COURSES
+                </p>
+                <ul className="flex flex-wrap gap-1">
+                  {item.courses.map((course) => (
+                    <li
+                      key={course}
+                      className="border border-[#FF007A] px-2 py-1"
+                    >
+                      {course}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {item.bullet && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  {item.header}
+                </p>
+                <ul className="mt-0 list-disc space-y-1 pl-4 text-sm sm:text-base">
+                  {item.bullet.map((bullet, bulletIndex) => (
+                    <li key={bulletIndex} className="wrap-break-word">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+
+          <aside className="flex flex-col gap-3 border-t border-[#FF007A] pt-3 text-sm md:border-l md:border-t-0 md:pt-0 md:pl-4">
+            {(item.date || item.date_update) && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  Timeline
+                </p>
+                {item.date && <p>{item.date}</p>}
+                {item.date_update && <p>Updated: {item.date_update}</p>}
+              </div>
+            )}
+            {item.sideText?.map((block, index) => (
+              <div key={`${block.header}-${index}`}>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  {block.header}
+                </p>
+                <p>{block.text}</p>
+              </div>
+            ))}
+            {item.location && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  LOCATION
+                </p>
+                <p>{item.location}</p>
+              </div>
+            )}
+            {(item.start || item.end) && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  FROM
+                </p>
+                <p>
+                  {item.start} {item.end && `- ${item.end}`}
+                </p>
+              </div>
+            )}
+            {item.award_date && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  AWARDER
+                </p>
+                <p>{item.awarder}</p>
+              </div>
+            )}
+            {item.award_date && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  DATE AWARDED
+                </p>
+                <p>{item.award_date}</p>
+              </div>
+            )}
+            {item.minor && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  MINOR
+                </p>
+                <p>{item.minor}</p>
+              </div>
+            )}
+            {item.gpa && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  GPA
+                </p>
+                <p>{item.gpa}</p>
+              </div>
+            )}
+            {item.skills && (
+              <div>
+                <p className="mb-1 font-bold uppercase tracking-wide text-[#00F0FF]">
+                  Skills
+                </p>
+                <ul className="flex flex-wrap gap-1">
+                  {item.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="border border-[#FF007A] px-2 py-1"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {item.link && (
+              <a
+                className="mt-auto w-fit bg-[#00F0FF] px-3 py-2 font-bold text-black"
+                href={item.link}
+              >
+                View details
+              </a>
+            )}
+          </aside>
         </div>
-        {item.icon && (
-          <img className="flex h-[50px] w-[50px]" src={item.icon}></img>
-        )}
-        {item.photo && <img className="" src={item.photo}></img>}
-        {item.awarder && (
-          <h3 className="text-2xl text-black italic">{item.awarder}</h3>
-        )}
-        {item.company && (
-          <h3 className="text-2xl text-black">{item.company}</h3>
-        )}
-        {item.degree && (
-          <h3 className="text-2xl text-black">Degree: {item.degree}</h3>
-        )}
-        {item.start && item.end && (
-          <h4 className="text-x1 text-black">
-            {item.start} - {item.end}
-          </h4>
-        )}
-        {item.date && <h4 className="text-x1 text-black">{item.date}</h4>}
-        {item.date_update && (
-          <h4 className="text-x1 text-black">Updated: {item.date_update}</h4>
-        )}
-        {item.gpa && <h3 className="text-sm text-black">GPA: {item.gpa}</h3>}
-        {item.description && (
-          <p className="text-base text-black pt-1 pb-1">
-            Description: {item.description}
-          </p>
-        )}
-        {item.link && (
-          <a className="text-xl text-black" href={item.link}>
-            here
-          </a>
-        )}
-        {item.bullet && (
-          <ul className="list-disc pl-5">
-            {item.bullet.map((bullet) => (
-              <li className="text-2xl">{bullet}</li>
-            ))}
-          </ul>
-        )}
-        {item.skills && (
-          <ul className="list-disc">
-            <h4>Skills </h4>
-            {item.skills.map((skill) => (
-              <li>{skill}</li>
-            ))}
-          </ul>
-        )}
       </div>
     </motion.div>
   );
@@ -146,9 +291,28 @@ export default function Carousel({
   pauseOnHover = false,
   loop = false,
   round = false,
+  onActiveIndexChange,
 }: CarouselProps): JSX.Element {
   const containerPadding = 16;
-  const itemWidth = baseWidth - containerPadding * 2;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(baseWidth);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new ResizeObserver(() => {
+      setContainerWidth(
+        Math.min(baseWidth, container.getBoundingClientRect().width),
+      );
+    });
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [baseWidth]);
+
+  const effectiveWidth = Math.min(baseWidth, containerWidth);
+  const itemWidth = Math.max(0, effectiveWidth - containerPadding * 2);
   const trackItemOffset = itemWidth + GAP;
   const itemsForRender = useMemo(() => {
     if (!loop) return items;
@@ -161,8 +325,6 @@ export default function Carousel({
   const [isHovered, setIsHovered] = useState<boolean>(false);
   const [isJumping, setIsJumping] = useState<boolean>(false);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
-
-  const containerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (pauseOnHover && containerRef.current) {
       const container = containerRef.current;
@@ -276,22 +438,47 @@ export default function Carousel({
       : loop
         ? (position - 1 + items.length) % items.length
         : Math.min(position, items.length - 1);
-
+  useEffect(() => {
+    onActiveIndexChange?.(activeIndex);
+  }, [activeIndex, onActiveIndexChange]);
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden p-4 ${
+      className={`relative flex h-full min-h-0 flex-col overflow-hidden p-4 font-spaceG ${
         round
           ? "rounded-full border border-white"
-          : "rounded-[24px] border border-[#222]"
+          : "rounded-3xl border border-[#222]"
       }`}
       style={{
-        width: `${baseWidth}px`,
-        ...(round && { height: `${baseWidth}px` }),
+        width: "100%",
+        ...(round ? { height: `${effectiveWidth}px` } : { height: "auto" }),
+        maxWidth: `${baseWidth}px`,
       }}
     >
+      {items.length > 1 && (
+        <div className="mb-4 flex w-full flex-nowrap gap-2">
+          {items.map((item, index) => (
+            <button
+              key={`${item.id ?? index}-picker`}
+              type="button"
+              aria-pressed={activeIndex === index}
+              onClick={() => setPosition(loop ? index + 1 : index)}
+              className={`min-h-14 min-w-0 flex-1 basis-0 overflow-hidden border-2 bg-[#00F0FF] px-1 py-2 text-left sm:px-2 ${
+                activeIndex === index ? "border-[#FF007A]" : "border-[#222]"
+              }`}
+            >
+              <span className="block truncate text-[10px] uppercase sm:text-xs">
+                {item.company ?? item.awarder ?? item.date_update}
+              </span>
+              <span className="block truncate text-xs font-bold sm:text-sm">
+                {item.title}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
       <motion.div
-        className="flex"
+        className="flex min-h-0 flex-1"
         drag={isAnimating ? false : "x"}
         {...dragProps}
         style={{
@@ -323,7 +510,7 @@ export default function Carousel({
       <div
         className={`flex w-full justify-center ${round ? "absolute z-20 bottom-12 left-1/2 -translate-x-1/2" : ""}`}
       >
-        <div className="mt-4 flex w-[150px] justify-between px-8">
+        <div className="mt-4 flex w-37.5 justify-between px-8">
           {items.map((_, index) => (
             <motion.button
               type="button"

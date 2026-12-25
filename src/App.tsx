@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import headshot from "./assets/photo_cmu.jpg";
-import filler from "./assets/contract-filler.png";
+import headshot2 from "./assets/cmu-2.jpg";
+import hobby1 from "./assets/tkdfight.png";
 import DecryptedText from "./components/ui/DecryptedText";
 import PixelTransition from "./components/sections/PixelTransition.tsx";
 import AnimatedContent from "./components/ui/AnimatedContent.tsx";
 import PixelBlast from "./components/layout/PixelBlast.tsx";
-import SpecularButton from "./components/ui/SpecButton.tsx";
 import Carousel from "./components/sections/carousel.tsx";
 import type { CarouselItem } from "./components/sections/carousel.tsx";
 import "./App.css";
@@ -19,13 +19,67 @@ import {
   my_info,
 } from "./data/portfolio.ts";
 import { links } from "./data/navbar.ts";
+const headshots = [headshot];
+const todoPhotos = [headshot2];
+const hobbyPhoto = [hobby1];
+const monthOrder = [
+  "jan",
+  "feb",
+  "mar",
+  "apr",
+  "may",
+  "jun",
+  "jul",
+  "aug",
+  "sep",
+  "oct",
+  "nov",
+  "dec",
+];
+
+const getProjectUpdateValue = (date: string): number => {
+  const match = date.match(/^([A-Za-z]{3,})\s+(\d{4})$/);
+  if (!match) return 0;
+
+  const monthIndex = monthOrder.indexOf(match[1].slice(0, 3).toLowerCase());
+  const year = Number(match[2]);
+
+  if (monthIndex < 0) return 0;
+  return year * 12 + monthIndex;
+};
 
 function App() {
   const navStyle = "text-font-nav font-spaceG hover:bg-[#00F0FF] px-4";
   const [activeContract, setContract] = useState("none");
+  const [aboutSlideIndex, setAboutSlideIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
+
+  const isHobbies = aboutSlideIndex === 2;
+  const isToDo = aboutSlideIndex === 1;
+  const activePhotoCollection = isHobbies
+    ? hobbyPhoto
+    : isToDo
+      ? todoPhotos
+      : headshots;
+
+  const handleAboutSlideChange = useCallback((index: number) => {
+    setAboutSlideIndex(index);
+  }, []);
+
+  useEffect(() => {
+    setPhotoIndex(0);
+  }, [activePhotoCollection]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPhotoIndex((current) => (current + 1) % activePhotoCollection.length);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [activePhotoCollection]);
   return (
     <>
-      <nav className="navbar sticky top-0 bg-[#FF007A] text-center text-black min-w-50 z-50">
+      <nav className="navbar sticky top-0 z-50 flex flex-wrap justify-center bg-[#FF007A] text-center text-black min-w-50 px-1 py-1 md:block md:px-0 md:py-0">
         {links.map((link) => (
           <a
             key={link.href}
@@ -37,11 +91,8 @@ function App() {
           </a>
         ))}
       </nav>
-      <section
-        className="grid grid-cols-6 grid-rows-9 min-h-screen bg-[#0B0B0F]"
-        id="cover-link"
-      >
-        <div className="background col-span-5 row-span-9 h-screen w-full absolute z-0">
+      <section className="relative grid min-h-screen grid-cols-1 grid-rows-[auto_auto] content-end overflow-hidden bg-[#0B0B0F] pb-20 lg:grid-cols-6 lg:grid-rows-9 lg:content-center lg:pb-0">
+        <div className="background pointer-events-none absolute inset-0 z-0 h-full w-full lg:inset-y-0 lg:left-0 lg:right-auto lg:w-5/6">
           <PixelBlast
             variant="triangle"
             pixelSize={4}
@@ -62,7 +113,7 @@ function App() {
             transparent
           />
         </div>
-        <div className="cover-page max-w-3xl text-left col-start-6 col-span-1 row-span-8 bg-[#FF007A] z-10">
+        <div className="cover-page relative z-10 row-start-1 col-span-1 h-fit self-start justify-self-start bg-[#FF007A] text-left lg:col-start-6 lg:row-span-8 lg:h-auto lg:self-stretch lg:justify-self-stretch lg:text-center">
           <AnimatedContent
             distance={100}
             direction="horizontal"
@@ -75,12 +126,13 @@ function App() {
             threshold={0.1}
             delay={0}
           >
-            <h1 className="text-black text-8xl font-spaceG [writing-mode:vertical-rl] pl-5 text-center">
-              WELCOME TO <br /> MY PAGE!
+            <h1 className="whitespace-nowrap pl-2 text-2xl text-black font-spaceG sm:text-4xl lg:whitespace-normal lg:pl-5 lg:text-8xl lg:[writing-mode:vertical-rl]">
+              WELCOME TO
+              <br className="hidden lg:inline" /> MY PAGE!
             </h1>
           </AnimatedContent>
         </div>
-        <div className="max-w-3x1 text-left col-span-4 row-start-8 row-span-1 bg-[#FF007A]  z-10">
+        <div className="z-10 row-start-2 col-span-1 w-fit max-w-full bg-[#FF007A] text-left lg:col-span-4 lg:row-start-8 lg:w-auto">
           <AnimatedContent
             distance={100}
             direction="horizontal"
@@ -93,7 +145,7 @@ function App() {
             threshold={0.1}
             delay={0}
           >
-            <h1 className="text-black text-7xl font-spaceG pl-2">
+            <h1 className="pl-2 text-4xl text-black font-spaceG sm:text-6xl lg:text-7xl">
               <DecryptedText
                 text={meta.name}
                 animateOn="view"
@@ -128,8 +180,8 @@ function App() {
             transparent
           />
         </div>
-        <main className="grid grid-cols-10 grid-rows-6">
-          <h2 className="text-black text-6xl font-spaceG text-wrap min-w-77 max-w-77 max-h-15 break-all relative z-10 bg-[#FF007A] col-span-1 pl-2">
+        <main className="grid min-w-0 grid-cols-1 gap-5 px-4 lg:grid-cols-10 lg:grid-rows-6 lg:gap-0 lg:px-0">
+          <h2 className="relative z-10 col-span-full w-fit max-w-full bg-[#FF007A] pl-2 text-4xl text-black font-spaceG sm:text-5xl lg:col-span-1 lg:min-w-77 lg:max-w-77 lg:max-h-15 lg:text-6xl lg:break-all">
             <DecryptedText
               text={"ABOUT ME"}
               animateOn="view"
@@ -138,8 +190,9 @@ function App() {
               maxIterations={20}
             />
           </h2>
-          <div className="relative z-10 col-span-6 col-start-1 row-span-4 row-start-2">
+          <div className="relative z-10 min-w-0 w-full lg:col-span-6 lg:col-start-1 lg:row-span-4 lg:row-start-2 lg:flex lg:items-center">
             <AnimatedContent
+              className="w-full"
               distance={100}
               direction="vertical"
               reverse={false}
@@ -151,14 +204,17 @@ function App() {
               threshold={0.1}
               delay={0.5}
             >
-              <div className="min-w-full text-black bg-[#00F0FF] h-85 ml-10 rounded-2xl border-2 border-[#FF007A] mt-5 overflow-scroll">
+              <div className="min-w-0 h-fit min-h-[21.25rem] w-full rounded-2xl border-2 border-[#FF007A] bg-black text-black lg:ml-10">
                 <Carousel
                   items={my_info.map(
                     (about): CarouselItem => ({
                       title: about.title,
                       bullet: about.bullet,
+                      sideText: about.data,
+                      header: about.start,
                     }),
                   )}
+                  onActiveIndexChange={handleAboutSlideChange}
                   baseWidth={765}
                   autoplay
                   autoplayDelay={5000}
@@ -169,7 +225,7 @@ function App() {
               </div>
             </AnimatedContent>
           </div>
-          <div className="image relative col-span-3 col-start-8 row-span-4 row-start-2 z-10 mt-5">
+          <div className="image relative z-10 min-w-0 w-full lg:col-span-3 lg:col-start-8 lg:row-span-4 lg:row-start-2">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -184,9 +240,10 @@ function App() {
             >
               <div>
                 <img
-                  className="h-110 w-80 rounded-2xl border-2 border-[#FF007A]"
-                  src={headshot}
-                ></img>
+                  className="mx-auto aspect-8/11 h-auto w-full max-w-80 rounded-2xl border-2 border-[#FF007A] object-cover lg:mx-0 lg:h-110 lg:w-80"
+                  src={activePhotoCollection[photoIndex]}
+                  alt="About photo"
+                />
               </div>
             </AnimatedContent>
           </div>
@@ -194,7 +251,7 @@ function App() {
       </section>
       <div className="bg-[#0B0B0F] w-full h-10"></div>
       <section
-        className="contract-cards h-screen w-full bg-[#0B0B0F]"
+        className="contract-cards min-h-screen w-full bg-[#0B0B0F]"
         id="contract-nav"
       >
         <div className="absolute z-0 opacity-70">
@@ -239,8 +296,8 @@ function App() {
             maxIterations={20}
           />
         </h1>
-        <main className="grid grid-cols-4 grid-rows-2 bg-black gap-5 pr-5">
-          <div className="">
+        <main className="grid min-w-0 grid-cols-2 gap-3 bg-black px-3 sm:gap-5 sm:px-4 lg:grid-cols-2 lg:items-center lg:gap-5 lg:pr-5 lg:pl-0">
+          <div className="min-w-0">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -255,46 +312,83 @@ function App() {
             >
               <PixelTransition
                 firstContent={
-                  <img
-                    src={filler}
-                    alt="default pixel transition content, a cat!"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 01</span>
+                      <span
+                        className={
+                          activeContract === "education"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
+                      >
+                        {activeContract === "education"
+                          ? "Active"
+                          : "Not Active"}
+                      </span>
+                    </div>
+                    <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <div
+                        aria-hidden="true"
+                        className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                      />
+                      <div className="relative z-10">
+                        <p className="text-xs font-bold uppercase tracking-widest">
+                          //EXPERIENCE TYPE//
+                        </p>
+                        <h2 className="text-xl font-black uppercase sm:text-2xl">
+                          Education
+                        </h2>
+                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                          Select contract to view
+                        </p>
+                      </div>
+                    </div>
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>File status: sealed</span>
+                      <span>Open →</span>
+                    </div>
+                  </div>
                 }
                 secondContent={
-                  <div
-                    id="exp-link"
-                    className="exp-class w-full h-full overflow-scroll relative z-10 pointer-events-auto bg-[#0B0B0F]"
-                  >
-                    <h2 className="bg-[#FF007A] text-4xl text-center pt-5 pb-5 text-black">
-                      MY EDUCATION
-                    </h2>
-                    <div className="text-center pt-20">
-                      <SpecularButton
-                        size="lg"
-                        radius={18}
-                        tint="#ffffff"
-                        tintOpacity={0}
-                        blur={0}
-                        textColor="#f5f5f5"
-                        lineColor="#FF007A"
-                        baseColor="#525252"
-                        intensity={1}
-                        shineSize={10}
-                        shineFade={40}
-                        thickness={1}
-                        speed={0.35}
-                        followMouse
-                        proximity={250}
-                        autoAnimate={false}
-                        onClick={() => setContract("education")}
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 01</span>
+                      <span
+                        className={
+                          activeContract === "education"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
                       >
-                        View Education
-                      </SpecularButton>
+                        {activeContract === "education"
+                          ? "Active"
+                          : "Not Active"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setContract("education");
+                      }}
+                      className="relative isolate flex h-25 w-full shrink-0 items-center justify-between overflow-hidden border-y-2 border-[#FF007A] bg-[#FF007A] px-3 text-left text-sm font-black uppercase tracking-wider text-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white sm:text-base"
+                    >
+                      <span className="relative z-10">
+                        Open Education Contract
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 text-2xl"
+                      >
+                        →
+                      </span>
+                    </button>
+
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>Access granted</span>
+                      <span>Select →</span>
                     </div>
                   </div>
                 }
@@ -321,46 +415,79 @@ function App() {
             >
               <PixelTransition
                 firstContent={
-                  <img
-                    src={filler}
-                    alt="default pixel transition content, a cat!"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 02</span>
+                      <span
+                        className={
+                          activeContract === "jobex"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
+                      >
+                        {activeContract === "jobex" ? "Active" : "Not Active"}
+                      </span>
+                    </div>
+                    <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <div
+                        aria-hidden="true"
+                        className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                      />
+                      <div className="relative z-10">
+                        <p className="text-xs font-bold uppercase tracking-widest">
+                          //EXPERIENCE TYPE//
+                        </p>
+                        <h2 className="text-xl font-black uppercase sm:text-2xl">
+                          Professional
+                        </h2>
+                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                          Select contract to view
+                        </p>
+                      </div>
+                    </div>
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>File status: sealed</span>
+                      <span>Open →</span>
+                    </div>
+                  </div>
                 }
                 secondContent={
-                  <div
-                    id="exp-link"
-                    className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto "
-                  >
-                    <h2 className="bg-[#FF007A] text-4xl text-center pt-5 pb-5 text-black">
-                      PROFESSIONAL EXPERIENCE
-                    </h2>
-                    <div className="text-center pt-15">
-                      <SpecularButton
-                        size="lg"
-                        radius={18}
-                        tint="#ffffff"
-                        tintOpacity={0}
-                        blur={0}
-                        textColor="#f5f5f5"
-                        lineColor="#FF007A"
-                        baseColor="#525252"
-                        intensity={1}
-                        shineSize={10}
-                        shineFade={40}
-                        thickness={1}
-                        speed={0.35}
-                        followMouse
-                        proximity={250}
-                        autoAnimate={false}
-                        onClick={() => setContract("jobex")}
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 02</span>
+                      <span
+                        className={
+                          activeContract === "jobex"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
                       >
-                        Professional Experience
-                      </SpecularButton>
+                        {activeContract === "jobex" ? "Active" : "Not Active"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setContract("jobex");
+                      }}
+                      className="relative isolate flex h-25 w-full shrink-0 items-center justify-between overflow-hidden border-y-2 border-[#FF007A] bg-[#FF007A] px-3 text-left text-sm font-black uppercase tracking-wider text-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white sm:text-base"
+                    >
+                      <span className="relative z-10">
+                        Open Professional Contract
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 text-2xl"
+                      >
+                        →
+                      </span>
+                    </button>
+
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>Access granted</span>
+                      <span>Select →</span>
                     </div>
                   </div>
                 }
@@ -372,7 +499,7 @@ function App() {
               />
             </AnimatedContent>
           </div>
-          <div className="row-start-2">
+          <div className="lg:row-start-2">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -387,46 +514,83 @@ function App() {
             >
               <PixelTransition
                 firstContent={
-                  <img
-                    src={filler}
-                    alt="default pixel transition content, a cat!"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 03</span>
+                      <span
+                        className={
+                          activeContract === "projects"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
+                      >
+                        {activeContract === "projects"
+                          ? "Active"
+                          : "Not Active"}
+                      </span>
+                    </div>
+                    <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <div
+                        aria-hidden="true"
+                        className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                      />
+                      <div className="relative z-10">
+                        <p className="text-xs font-bold uppercase tracking-widest">
+                          //EXPERIENCE TYPE//
+                        </p>
+                        <h2 className="text-xl font-black uppercase sm:text-2xl">
+                          Projects
+                        </h2>
+                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                          Select contract to view
+                        </p>
+                      </div>
+                    </div>
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>File status: sealed</span>
+                      <span>Open →</span>
+                    </div>
+                  </div>
                 }
                 secondContent={
-                  <div
-                    id="exp-link"
-                    className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto"
-                  >
-                    <h2 className="bg-[#FF007A] text-4xl text-center pt-5 pb-5 text-black">
-                      MY PROJECTS
-                    </h2>
-                    <div className="text-center pt-20">
-                      <SpecularButton
-                        size="lg"
-                        radius={18}
-                        tint="#ffffff"
-                        tintOpacity={0}
-                        blur={0}
-                        textColor="#f5f5f5"
-                        lineColor="#FF007A"
-                        baseColor="#525252"
-                        intensity={1}
-                        shineSize={10}
-                        shineFade={40}
-                        thickness={1}
-                        speed={0.35}
-                        followMouse
-                        proximity={250}
-                        autoAnimate={false}
-                        onClick={() => setContract("projects")}
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 03</span>
+                      <span
+                        className={
+                          activeContract === "projects"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
                       >
-                        Projects
-                      </SpecularButton>
+                        {activeContract === "projects"
+                          ? "Active"
+                          : "Not Active"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setContract("projects");
+                      }}
+                      className="relative isolate flex h-25 w-full shrink-0 items-center justify-between overflow-hidden border-y-2 border-[#FF007A] bg-[#FF007A] px-3 text-left text-sm font-black uppercase tracking-wider text-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white sm:text-base"
+                    >
+                      <span className="relative z-10">
+                        Open Projects Contract
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 text-2xl"
+                      >
+                        →
+                      </span>
+                    </button>
+
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>Access granted</span>
+                      <span>Select →</span>
                     </div>
                   </div>
                 }
@@ -438,7 +602,7 @@ function App() {
               />
             </AnimatedContent>
           </div>
-          <div className="row-start-2">
+          <div className="lg:row-start-2">
             <AnimatedContent
               distance={100}
               direction="vertical"
@@ -453,46 +617,79 @@ function App() {
             >
               <PixelTransition
                 firstContent={
-                  <img
-                    src={filler}
-                    alt="default pixel transition content"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 04</span>
+                      <span
+                        className={
+                          activeContract === "awards"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
+                      >
+                        {activeContract === "awards" ? "Active" : "Not Active"}
+                      </span>
+                    </div>
+                    <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                      <div
+                        aria-hidden="true"
+                        className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                      />
+                      <div className="relative z-10">
+                        <p className="text-xs font-bold uppercase tracking-widest">
+                          //EXPERIENCE TYPE//
+                        </p>
+                        <h2 className="text-xl font-black uppercase sm:text-2xl">
+                          Awards
+                        </h2>
+                        <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                          Select contract to view
+                        </p>
+                      </div>
+                    </div>
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>File status: sealed</span>
+                      <span>Open →</span>
+                    </div>
+                  </div>
                 }
                 secondContent={
-                  <div
-                    id="exp-link"
-                    className="exp-class w-full h-full bg-black overflow-scroll relative z-10 pointer-events-auto "
-                  >
-                    <h2 className="bg-[#FF007A] text-4xl text-center pt-5 pb-5 text-black">
-                      MY AWARDS
-                    </h2>
-                    <div className="text-center pt-20">
-                      <SpecularButton
-                        size="lg"
-                        radius={18}
-                        tint="#ffffff"
-                        tintOpacity={0}
-                        blur={0}
-                        textColor="#f5f5f5"
-                        lineColor="#FF007A"
-                        baseColor="#525252"
-                        intensity={1}
-                        shineSize={10}
-                        shineFade={40}
-                        thickness={1}
-                        speed={0.35}
-                        followMouse
-                        proximity={250}
-                        autoAnimate={false}
-                        onClick={() => setContract("awards")}
+                  <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-black text-white">
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                      <span>Contract // 01</span>
+                      <span
+                        className={
+                          activeContract === "awards"
+                            ? "font-black text-[#00FF85]"
+                            : "text-[#FF007A]"
+                        }
                       >
-                        Awards
-                      </SpecularButton>
+                        {activeContract === "awards" ? "Active" : "Not Active"}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setContract("awards");
+                      }}
+                      className="relative isolate flex h-25 w-full shrink-0 items-center justify-between overflow-hidden border-y-2 border-[#FF007A] bg-[#FF007A] px-3 text-left text-sm font-black uppercase tracking-wider text-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-white sm:text-base"
+                    >
+                      <span className="relative z-10">
+                        Open Awards Contract
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="relative z-10 text-2xl"
+                      >
+                        →
+                      </span>
+                    </button>
+
+                    <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                      <span>Access granted</span>
+                      <span>Select →</span>
                     </div>
                   </div>
                 }
@@ -504,12 +701,38 @@ function App() {
               />
             </AnimatedContent>
           </div>
-          <div className="col-start-3 col-span-2 row-span-2 relative z-10 w-full max-h-screen bg-black rounded-2xl border-2 border-[#FF007A] font-spaceG text-black overflow-scroll">
+          <div className="relative z-10 col-span-full h-fit min-h-80 min-w-0 w-full self-center overflow-y-auto rounded-2xl border-2 border-[#FF007A] bg-black font-spaceG text-black lg:col-start-3 lg:row-start-1 lg:col-span-2 lg:row-span-2 lg:min-h-0 lg:max-h-full">
             {activeContract === "none" && (
-              <div className="flex justify-center">
-                <h2 className="text-white pt-70 text-5xl font-spaceG font-bold">
-                  Connection Terminated
-                </h2>
+              <div className="relative flex min-h-80 w-full flex-col justify-between overflow-hidden bg-black text-white">
+                <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                  <span>Contract // ??</span>
+                  <span className="text-[#FF007A]">
+                    ERROR: INVALID CONTRACT
+                  </span>
+                </div>
+
+                <div className="relative isolate overflow-hidden border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black">
+                  <div
+                    aria-hidden="true"
+                    className="contract-pixel-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+                  />
+                  <div className="relative z-10">
+                    <p className="text-xs font-bold uppercase tracking-widest">
+                      //EXPERIENCE TYPE//
+                    </p>
+                    <h2 className="text-center text-3xl font-spaceG font-bold sm:text-4xl lg:text-5xl">
+                      CONNECTION TERMINATED
+                    </h2>
+                    <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                      Select contract to view
+                    </p>
+                  </div>
+                </div>
+
+                <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] uppercase tracking-widest">
+                  <span>File status: sealed</span>
+                  <span>Open →</span>
+                </div>
               </div>
             )}
             {activeContract === "projects" && (
@@ -525,25 +748,28 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex flex-col h-full max-h-10 gap-5 rounded-2xl">
-                  <h2 className="bg-[#FF007A] rounded-tl-xl rounded-tr-xl text-4xl text-center flex-1 text-black">
-                    Projects
-                  </h2>
-                  <div
-                    className={`rounded-2xl border-[#FF007A] border-2 h-full flex-1 min-w-full font-spaceG`}
-                  >
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:gap-5">
+                  <div className="min-w-0 w-full">
                     <Carousel
-                      items={projects.map(
-                        (project): CarouselItem => ({
-                          id: project.id,
-                          title: project.title,
-                          photo: project.photo,
-                          date: project.date_created,
-                          date_update: project.date_updated,
-                          description: project.description,
-                          link: project.website,
-                        }),
-                      )}
+                      items={[...projects]
+                        .sort(
+                          (a, b) =>
+                            getProjectUpdateValue(b.date_updated) -
+                            getProjectUpdateValue(a.date_updated),
+                        )
+                        .map(
+                          (project): CarouselItem => ({
+                            id: project.id,
+                            title: project.title,
+                            photo: project.photo,
+                            date: project.date_created,
+                            date_update: project.date_updated,
+                            description: project.description,
+                            skills: project.skills,
+                            link: project.website,
+                            photoPosition: project.photoPosition,
+                          }),
+                        )}
                       baseWidth={612}
                       autoplay
                       autoplayDelay={3000}
@@ -568,23 +794,24 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex flex-col h-full max-h-10 gap-5 rounded-2xl">
-                  <h2 className="bg-[#FF007A] rounded-tl-xl rounded-tr-xl text-4xl text-center flex-1">
-                    Awards
-                  </h2>
-                  <div
-                    className={`rounded-2xl border-[#FF007A] border-2 h-full flex-1 min-w-full font-spaceG`}
-                  >
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:gap-5">
+                  <div className="min-w-0 w-full">
                     <Carousel
-                      items={awards.map(
-                        (award): CarouselItem => ({
-                          id: award.id,
-                          title: award.name,
-                          awarder: award.awarder,
-                          date: award.date,
-                          icon: award.badge,
-                        }),
-                      )}
+                      items={[...awards]
+                        .sort(
+                          (a, b) =>
+                            getProjectUpdateValue(b.award_date) -
+                            getProjectUpdateValue(a.award_date),
+                        )
+                        .map(
+                          (award): CarouselItem => ({
+                            id: award.id,
+                            title: award.name,
+                            awarder: award.awarder,
+                            award_date: award.award_date,
+                            icon: award.badge,
+                          }),
+                        )}
                       baseWidth={612}
                       autoplay
                       autoplayDelay={3000}
@@ -609,23 +836,21 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex flex-col h-full gap-5 rounded-2xl font-spaceG">
-                  <h2 className="bg-[#FF007A] rounded-tl-xl rounded-tr-xl text-4xl text-center flex-1">
-                    Education
-                  </h2>
-                  <div
-                    className={`rounded-2xl border-[#FF007A] border-2 h-full flex-1 min-w-full font-spaceG`}
-                  >
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:gap-5">
+                  <div className="min-w-0 w-full">
                     <Carousel
                       items={education.map(
                         (edu): CarouselItem => ({
                           id: edu.id,
-                          title: edu.school,
+                          title: edu.degree,
+                          company: edu.school,
                           degree: edu.degree,
+                          location: edu.location,
+                          minor: edu.minor,
                           start: edu.start_date,
                           gpa: edu.gpa,
                           end: edu.end_date,
-                          description: edu.info,
+                          courses: edu.courses,
                         }),
                       )}
                       baseWidth={612}
@@ -652,13 +877,8 @@ function App() {
                 threshold={0.1}
                 delay={0}
               >
-                <div className="flex flex-col h-full max-h-10 gap-5 rounded-2xl">
-                  <h2 className="bg-[#FF007A] rounded-tl-xl rounded-tr-xl text-4xl text-center flex-1 font-spaceG">
-                    Experience
-                  </h2>
-                  <div
-                    className={`rounded-2xl border-[#FF007A] border-2 h-full flex-1 min-w-full font-spaceG`}
-                  >
+                <div className="flex min-w-0 flex-col gap-3 rounded-2xl sm:gap-4 lg:gap-5">
+                  <div className="min-w-0 w-full">
                     <Carousel
                       items={jobs.map(
                         (job): CarouselItem => ({
@@ -667,7 +887,7 @@ function App() {
                           company: job.company,
                           start: job.start,
                           end: job.end,
-                          description: job.description,
+                          response: job.response,
                           skills: job.skills,
                         }),
                       )}
@@ -688,7 +908,7 @@ function App() {
       <div className="w-full h-15 bg-[#0B0B0F]"></div>
       <section id="socials-page" className="bg-[#0B0B0F]">
         <div id="social-link" className="social-class text-white">
-          <h2 className="text-black text-6xl font-spaceG text-wrap min-w-62 max-w-62 break-all relative z-10 bg-[#FF007A] mb-5 mr-5 pl-2">
+          <h2 className="relative z-10 mb-5 w-fit max-w-full bg-[#FF007A] pl-2 text-4xl text-black font-spaceG sm:text-5xl lg:mr-5 lg:min-w-62 lg:max-w-62 lg:text-6xl">
             <DecryptedText
               text={"SOCIALS"}
               animateOn="view"
@@ -697,36 +917,42 @@ function App() {
               maxIterations={20}
             />
           </h2>
-          <div className="grid grid-cols-3 pt-5 pb-10 pl-5 pr-5 gap-5 font-spaceG">
-            {socials.map((social) => (
+          <div className="grid grid-cols-3 gap-2 px-2 pt-5 pb-10 sm:gap-3 sm:px-4 lg:gap-5">
+            {socials.map((social, index) => (
               <div
-                className="p-2 border-[#FF007A] border-2 rounded-2xl "
                 key={social.name}
+                className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border-2 border-[#FF007A] bg-black text-white"
               >
-                <h2 className="text-3xl">{social.name}</h2>
-                <img src={social.logo}></img>
-                <div className="text-center pt-5">
-                  <SpecularButton
-                    size="lg"
-                    radius={18}
-                    tint="#ffffff"
-                    tintOpacity={0}
-                    blur={0}
-                    textColor="#f5f5f5"
-                    lineColor="#FF007A"
-                    baseColor="#525252"
-                    intensity={1}
-                    shineSize={10}
-                    shineFade={40}
-                    thickness={1}
-                    speed={0.35}
-                    followMouse
-                    proximity={250}
-                    autoAnimate={false}
-                    onClick={() => setContract("awards")}
+                <div className="relative z-10 flex justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-widest">
+                  <span>Social // {String(index + 1).padStart(2, "0")}</span>
+                  <span className="text-[#00FF85]">Available</span>
+                </div>
+
+                <a
+                  href={
+                    social.link ??
+                    (social.email ? `mailto:${social.email}` : undefined)
+                  }
+                  target={social.link ? "_blank" : undefined}
+                  rel={social.link ? "noreferrer" : undefined}
+                  className="block border-y-2 border-[#FF007A] bg-[#00F0FF] px-2 py-4 text-center text-black transition-colors hover:bg-[#00d9e8] focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-black"
+                >
+                  <h2 className="wrap-break-word text-xl font-black uppercase sm:text-2xl">
+                    {social.name}
+                  </h2>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-wide">
+                    {social.button ?? social.email ?? "Open channel"} →
+                  </p>
+                </a>
+
+                <div className="relative z-10 flex items-center justify-between gap-2 px-3 py-2 text-[10px] uppercase tracking-widest">
+                  <span>Connection open</span>
+                  <a
+                    href={social.link ?? `mailto:${social.email ?? ""}`}
+                    className="font-bold text-[#00F0FF] underline"
                   >
-                    <a href={social.link}>{social.button || social.email}</a>
-                  </SpecularButton>
+                    {social.button ?? social.email ?? "Open channel"} →
+                  </a>
                 </div>
               </div>
             ))}
