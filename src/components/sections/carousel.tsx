@@ -7,6 +7,7 @@ import type { JSX } from "react";
 export interface CarouselItem {
   title: string;
   description?: string;
+  courses?: string[];
   id?: number;
   company?: string;
   awarder?: string;
@@ -14,6 +15,7 @@ export interface CarouselItem {
   start?: string;
   end?: string;
   date?: string;
+  award_date?: string;
   date_update?: string;
   gpa?: number;
   skills?: string[];
@@ -21,6 +23,9 @@ export interface CarouselItem {
   icon?: string;
   link?: string;
   bullet?: Array<String>;
+  location?: string;
+  minor?: string;
+  photoPosition?: string;
 }
 
 export interface CarouselProps {
@@ -87,9 +92,9 @@ function CarouselItem({
             <h2 className="wrap-break-word text-xl font-black sm:text-2xl lg:text-3xl">
               {item.title}
             </h2>
-            {(item.company || item.awarder) && (
+            {item.company && (
               <span className="bg-[#00F0FF] px-2 py-1 text-xs font-bold text-black">
-                {item.company ?? item.awarder}
+                {item.company}
               </span>
             )}
           </div>
@@ -98,6 +103,7 @@ function CarouselItem({
         {item.photo && (
           <img
             className="aspect-16/5 w-full object-cover"
+            style={{ objectPosition: item.photoPosition ?? "center" }}
             src={item.photo}
             alt={`${item.title} preview`}
           />
@@ -109,6 +115,32 @@ function CarouselItem({
               <p className="text-sm leading-relaxed sm:text-base">
                 {item.description}
               </p>
+            )}
+            {item.icon && (
+              <div className="my-3 flex h-36 w-full items-center justify-center">
+                <img
+                  className="h-full w-full object-contain"
+                  src={item.icon}
+                  alt={`${item.title} badge`}
+                />
+              </div>
+            )}
+            {item.courses && (
+              <div>
+                <p className="mb-1 font-bold uppercase tracking-wide text-[#00F0FF]">
+                  RELEVANT COURSES
+                </p>
+                <ul className="flex flex-wrap gap-1">
+                  {item.courses.map((course) => (
+                    <li
+                      key={course}
+                      className="border border-[#FF007A] px-2 py-1"
+                    >
+                      {course}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             {item.bullet && (
@@ -132,7 +164,14 @@ function CarouselItem({
                 {item.date_update && <p>Updated: {item.date_update}</p>}
               </div>
             )}
-
+            {item.location && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  LOCATION
+                </p>
+                <p>{item.location}</p>
+              </div>
+            )}
             {(item.start || item.end) && (
               <div>
                 <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
@@ -143,7 +182,38 @@ function CarouselItem({
                 </p>
               </div>
             )}
-
+            {item.award_date && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  AWARDER
+                </p>
+                <p>{item.awarder}</p>
+              </div>
+            )}
+            {item.award_date && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  DATE AWARDED
+                </p>
+                <p>{item.award_date}</p>
+              </div>
+            )}
+            {item.minor && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  MINOR
+                </p>
+                <p>{item.minor}</p>
+              </div>
+            )}
+            {item.gpa && (
+              <div>
+                <p className="font-bold uppercase tracking-wide text-[#00F0FF]">
+                  GPA
+                </p>
+                <p>{item.gpa}</p>
+              </div>
+            )}
             {item.skills && (
               <div>
                 <p className="mb-1 font-bold uppercase tracking-wide text-[#00F0FF]">
@@ -359,7 +429,7 @@ export default function Carousel({
               }`}
             >
               <span className="block truncate text-[10px] uppercase sm:text-xs">
-                {item.company ?? item.awarder ?? `Entry ${index + 1}`}
+                {item.company ?? item.awarder ?? item.date_update}
               </span>
               <span className="block truncate text-xs font-bold sm:text-sm">
                 {item.title}

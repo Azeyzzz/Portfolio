@@ -705,6 +705,7 @@ function App() {
                             description: project.description,
                             skills: project.skills,
                             link: project.website,
+                            photoPosition: project.photoPosition,
                           }),
                         )}
                       baseWidth={612}
@@ -742,7 +743,7 @@ function App() {
                           id: award.id,
                           title: award.name,
                           awarder: award.awarder,
-                          date: award.date,
+                          award_date: award.award_date,
                           icon: award.badge,
                         }),
                       )}
@@ -779,12 +780,15 @@ function App() {
                       items={education.map(
                         (edu): CarouselItem => ({
                           id: edu.id,
-                          title: edu.school,
+                          title: edu.degree,
+                          company: edu.school,
                           degree: edu.degree,
+                          location: edu.location,
+                          minor: edu.minor,
                           start: edu.start_date,
                           gpa: edu.gpa,
                           end: edu.end_date,
-                          description: edu.info,
+                          courses: edu.courses,
                         }),
                       )}
                       baseWidth={612}

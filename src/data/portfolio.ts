@@ -1,15 +1,16 @@
 // Type Constructors for data
 export type Education = {
   id: number;
+  degree: string;
   school: string;
   location: string;
-  degree: string;
   gpa?: number;
   start_date: string;
   end_date?: string; // can be null to set to current or set to future
-  info: string;
+  courses: Array<string>;
   photo?: string;
   theme: string;
+  minor?: string;
 };
 export type Project = {
   id: number;
@@ -21,6 +22,7 @@ export type Project = {
   link: string;
   description: string;
   website?: string;
+  photoPosition?: string;
 };
 
 export type JobEx = {
@@ -32,14 +34,13 @@ export type JobEx = {
   end: string; // if not current
   description: string;
   skills: Array<string>;
-  logo: string;
   theme: string;
 };
 
 export type Cert_Award = {
   name: string;
   awarder: string;
-  date: string;
+  award_date: string;
   badge: string;
   id: number;
 };
@@ -96,21 +97,21 @@ export const awards: Cert_Award[] = [
   {
     name: "Heinz College Summer Cybersecurity Fellowship Certificate",
     awarder: "Carnegie Mellon University",
-    date: "August 2026",
+    award_date: "Aug 2026",
     badge: "./heinz-itlab-badge.png",
     id: 1,
   },
   {
     name: "Google Cybersecurity Professional Certificate v2",
     awarder: "Coursera",
-    date: "June 2026",
+    award_date: "June 2026",
     badge: "./google-cyber-prof-badge.png",
     id: 2,
   },
   {
     name: "Chancellors List Fall 2023 - Spring 2026",
     awarder: "University of North Carolina at Charlotte",
-    date: "2023-2026",
+    award_date: "2023-2026",
     badge: "./chancellor-list-s26.png",
     id: 3,
   },
@@ -139,11 +140,11 @@ export const projects: Project[] = [
     id: 1,
     title: "Foward Secrecy: Group Messaging Service (ITIS 6200 Final Project)",
     date_created: "Nov 2026",
-    date_updated: "December 2026",
-    photo: "?",
+    date_updated: "Dec 2026",
+    photo: "./forward-secrecy.png",
     link: "https://github.com/crmart216/6200FINAL",
     website: "https://github.com/crmart216/6200FINAL",
-    skills: ["Python ", "Crytography ", " "],
+    skills: ["Python ", "Crytography ", "Communication ", "Research "],
     description:
       "Group project for my ITIS 6200 class I took in the fall 2026. We had to find a way where we could create a group end to end encrypted chat that enforced Forward Secrecy. Our approach implemented the use of key ratcheting, ratchet trees and group epochs in order to ensure past messages couldn't be read.",
   },
@@ -157,6 +158,7 @@ export const projects: Project[] = [
     description:
       "The first personal portfolio I created using HTML, CSS and Javascript code that I learned in a Web development class. I was able to build off a previous project that I had completed in that class where I made a professional portfolio for a client.",
     website: "https://legacy.zaeyadebenedetti.com/",
+    photoPosition: "center 60%",
   },
   {
     id: 3,
@@ -167,6 +169,7 @@ export const projects: Project[] = [
     link: "https://github.com/Azeyzzz/to_day-dashoard",
     description:
       "A dashboard project I created with the help of LLMs. I wanted to create a dashboard I could use to keep track of daily tasks, reminders, and a post it note board.",
+    skills: ["Web Development ", "Project Management", "Prompt Engineering"],
     website: "https://today.zaeyadebenedetti.com/",
   },
   {
@@ -178,16 +181,26 @@ export const projects: Project[] = [
     link: "https://github.com/Azeyzzz/Zaeya-New-Portfolio",
     description:
       "A semester long project in which I created a portfolio tailored towards my client. My client wanted a professional portfolio that recruiters could use to find out more about them.",
+    skills: ["HTML ", "CSS", "Javascript", "Design"],
     website:
       "https://webpages.charlotte.edu/ddebene1/Melanie-Portfolio/home.html",
+    photoPosition: "center 15%",
   },
   {
     id: 5,
     title: "ITIS 5250 Final Project: Optguard Breach Investigation",
     date_created: "Oct 2026",
-    date_updated: "December 2026",
+    date_updated: "Dec 2026",
     photo: "./forensicReport.png",
     link: "https://github.com/Azeyzzz",
+    skills: [
+      "Windows Forensics ",
+      "Autopsy ",
+      "Powershell Scripting ",
+      "FTK Imager ",
+      "RegRipper ",
+    ],
+    photoPosition: "center 7%",
     description:
       "Final Project for my Computer Forensics class where I created my own forensic lab that simulated a cyber attack on an airgapped network. The attack was conuducted through a USB and data was exfiltrated with Remote Desktop. I then used Autopsy and other tools to view the forensic evidence left behind to write a report.",
   },
@@ -195,42 +208,57 @@ export const projects: Project[] = [
     id: 6,
     title: "Quantum Computing a New Age: IT Lab Research Paper",
     date_created: "June 2026",
-    date_updated: "August 2026",
+    date_updated: "Aug 2026",
     photo: "./quantum-paper.png",
     skills: [
       "Quantum Computing ",
-      "Research",
-      "Critical Thinking",
-      "Cybersecurity",
-      "Cryptography",
+      "Research ",
+      "Critical Thinking ",
+      "Cybersecurity ",
+      "Cryptography ",
     ],
     link: "https://doi.org/10.1184/R1/33420283",
     website: "https://doi.org/10.1184/R1/33420283",
+    photoPosition: "center 20%",
     description:
-      "Final Project for my Computer Forensics class where I created my own forensic lab that simulated a cyber attack on an airgapped network. The attack was conuducted through a USB and data was exfiltrated with Remote Desktop. I then used Autopsy and other tools to view the forensic evidence left behind to write a report.",
+      "Course project I completed during my time at the CMU IT LAB SSI where I was tasked with researching into Quantum Computing. I researched into the effects of quantum computing on modern-day cryptography and proposed solutions that can be taken.",
   },
 ];
 export const education: Education[] = [
   {
     id: 1,
+    degree: "Bachelor of Science: Computer Science",
     school: "University of North Carolina at Charlote",
-    location: "Charlotte",
-    degree: "Computer Science B.S.",
+    location: "Charlotte, North Carolina",
+    minor: "Criminal Justice",
     gpa: 3.83,
     start_date: "Aug 2023",
     end_date: "May 2027",
-    info: "Relevant Courses: Operating Systems, Prin Infra and Sec, Software Engineering, Interdisplinary Critical Thinking, Database and Design, Data Structures",
+    courses: [
+      "Security Analytics",
+      "Operating Systems ",
+      "Prin Infra and Sec ",
+      "Software Engineering ",
+      "Interdisplinary Critical Thinking ",
+      "Database and Design ",
+      "Data Structures ",
+    ],
     theme: "bg-[#00F0FF]",
   },
   {
     id: 2,
+    degree: "Master of Science: Cybersecurity",
     school: "University of North Carolina at Charlote",
-    location: "Charlotte",
-    degree: "MS Cybersecurity",
+    location: "Charlotte, North Carolina",
     gpa: 3.66,
     start_date: "Aug 2026",
     end_date: "May 2028",
-    info: "Relevant Courses: Intro to Security Analytics, Secure Program Penetration Testing, Computer Forensics, Competitive Cyber Defense, Prin Info Security & Privacy",
+    courses: [
+      "Secure Program Pen Testing ",
+      "Computer Forensics ",
+      "Competitive Cyber Defense ",
+      "Prin Info Security & Privacy ",
+    ],
     theme: "bg-[#00F0FF]",
   },
 ];
@@ -250,7 +278,6 @@ export const jobs: JobEx[] = [
       "Conflict Resolution ",
       "Leadership ",
     ],
-    logo: "photo url here",
     theme: "bg-[#00F0FF]",
   },
   {
@@ -272,7 +299,6 @@ export const jobs: JobEx[] = [
       "Suricata ",
       "CTFs ",
     ],
-    logo: "photo url here",
     theme: "bg-[#00F0FF]",
   },
   {
@@ -280,12 +306,11 @@ export const jobs: JobEx[] = [
     title: "President",
     company: "UNCC Taekwondo",
     location: "Charlotte, NC",
-    start: "August 2025",
+    start: "Aug 2025",
     end: "Current",
     description:
       "As the President for the UNCC Taekwondo I will be leading and working with the E-board to plan out new events for our members. I will work with the Sport Club leadership to utilize our allocated budget and plan out potential tournaments. I currently am a green belt and have competed in national and state level sparring events",
     skills: ["Leadership ", "Dedication ", "Discipline ", "Teamwork "],
-    logo: "photo url here",
     theme: "bg-[#00F0FF]",
   },
   {
@@ -293,12 +318,11 @@ export const jobs: JobEx[] = [
     title: "Treasurer",
     company: "Criminal Justice Association",
     location: "Charlotte, NC",
-    start: "August 2025",
+    start: "Aug 2025",
     end: "Current",
     description:
       "I work with other exectutive members to plan out fundraising opportunities to bring in money for the club for future events. I also collect money from members whether it be for club dues or fees for certain events which gets allocated back to the club for later use.",
     skills: ["Criminal Justice ", "Budget Management ", "Communication "],
-    logo: "photo url here",
     theme: "bg-[#00F0FF]",
   },
 ];
